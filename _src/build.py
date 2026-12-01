@@ -762,7 +762,7 @@ def footer():
         <h4 class="mt">{t("Arrondissements", "Arrondissements", "Distritos")}</h4><div class="arr-mini">{arr}</div></div>
     </div>
     <div class="foot-bottom">
-      <span>© {TODAY[:4]} {E(NOM)} – {E(CONFIG["raison_sociale"])}</span>
+      <span>© {TODAY[:4]} {E(NOM)} – {E(CONFIG["raison_sociale"])} · {t("Website by", "Site réalisé par", "Web realizada por")} <a href="https://nextvaluedigital.com/" target="_blank" rel="noopener">Next Value Digital</a></span>
       <nav><a href="/legal-notice/">{t("Legal notice", "Mentions légales", "Aviso legal")}</a><a href="/privacy/">{t("Privacy", "Confidentialité", "Privacidad")}</a><a href="/site-map/">{t("Site map", "Plan du site", "Mapa del sitio")}</a><button type="button" class="linklike" data-open-consent>Cookies</button><!--LANGFOOT--></nav>
     </div>
   </div>
