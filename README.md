@@ -6,7 +6,7 @@ Site statique du serrurier **Secure Locksmith Paris** (Paris 75, 20 arrondisseme
 - **Textes, services, tarifs, arrondissements, articles** : `_src/data.py` (anglais), `_src/data_fr.py` (français) et `_src/data_es.py` (espagnol) : pensez à modifier les trois
 - **Textes des pages** (titres, boutons, paragraphes) : dans `_src/build.py`, chaque texte est écrit `t("anglais", "français", "espagnol")`
 - **Téléphone, e-mail, domaine, Google (GTM / Analytics / Ads), informations légales** : bloc `CONFIG` en haut de `_src/build.py`
-- **Clixtell** (anti-fraude aux clics Google Ads, suivi des appels) : chargé dans le `<head>` de toutes les pages ; `"clixtell": False` dans `CONFIG` pour le retirer
+- **Clixtell** (anti-fraude aux clics Google Ads, suivi des appels) : chargé juste après la balise `<body>` de toutes les pages ; `"clixtell": False` dans `CONFIG` pour le retirer
 - **Couleurs et mise en page** : `assets/css/main.css`
 
 Puis régénérer :

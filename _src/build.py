@@ -80,7 +80,7 @@ CONFIG = {
     "ads_conv": {"call": "", "wa": "", "form": ""},
     "google_verification": "26oalrhYl1sf4O17TalfT0E-_m-pbH7o4PDT2PE984Q",
     # Clixtell (protection contre les clics frauduleux Google Ads, suivi des appels) : chargé sur toutes les pages,
-    # pour chaque visiteur, dans le <head>. Mettre False pour le retirer du site.
+    # pour chaque visiteur, juste après la balise <body>. Mettre False pour le retirer du site.
     "clixtell": True,
     # Widget d'avis Google qui se met à jour tout seul (Trustindex, Elfsight, EmbedSocial…) :
     # collez ici le code d'intégration fourni par le service ; il remplace le carrousel ci-dessous.
@@ -831,7 +831,7 @@ def alternates(path):
     return "".join(f'<link rel="alternate" hreflang="{l}" href="{URL}{u}">\n' for l, u in alt_links(path))
 
 
-# Code de suivi Clixtell, tel que fourni par Clixtell (inséré dans le <head> de chaque page)
+# Code de suivi Clixtell, tel que fourni par Clixtell (inséré juste après la balise <body> de chaque page, comme Clixtell le demande)
 CLIXTELL = """<!-- Clixtell Tracking Code -->
 <script type='text/javascript'>
 var script=document.createElement('script');
@@ -875,7 +875,7 @@ window.SLP_CONV={conv};
   if(window.SLP_CHOICE==='granted')window.slpTags();
 }})();
 </script>
-{CLIXTELL if CONFIG["clixtell"] else ""}<title>{E(title)}</title>
+<title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <meta name="robots" content="{robots}, max-image-preview:large">
 <link rel="canonical" href="{canonical}">
@@ -903,7 +903,7 @@ window.SLP_CONV={conv};
 <link rel="stylesheet" href="/assets/css/main.css?v={asset_v("assets/css/main.css")}">
 {ld_html}</head>
 <body>
-<div class="sky-scroll" aria-hidden="true"><i class="ss-night"></i><i class="ss-dusk"></i><i class="ss-horizon"></i></div>
+{CLIXTELL if CONFIG["clixtell"] else ""}<div class="sky-scroll" aria-hidden="true"><i class="ss-night"></i><i class="ss-dusk"></i><i class="ss-horizon"></i></div>
 {SPRITE}
 <div class="topbar">
   <div class="wrap tb-in">
