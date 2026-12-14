@@ -79,6 +79,9 @@ CONFIG = {
     # (événements clic_appel et envoi_formulaire). Remplir ici les compterait deux fois.
     "ads_conv": {"call": "", "wa": "", "form": ""},
     "google_verification": "26oalrhYl1sf4O17TalfT0E-_m-pbH7o4PDT2PE984Q",
+    # Clixtell (protection contre les clics frauduleux Google Ads, suivi des appels) : chargé sur toutes les pages,
+    # pour chaque visiteur, juste après la balise <body>. Mettre False pour le retirer du site.
+    "clixtell": True,
     # Widget d'avis Google qui se met à jour tout seul (Trustindex, Elfsight, EmbedSocial…) :
     # collez ici le code d'intégration fourni par le service ; il remplace le carrousel ci-dessous.
     "reviews_widget": "",
@@ -828,6 +831,19 @@ def alternates(path):
     return "".join(f'<link rel="alternate" hreflang="{l}" href="{URL}{u}">\n' for l, u in alt_links(path))
 
 
+# Code de suivi Clixtell, tel que fourni par Clixtell (inséré juste après la balise <body> de chaque page, comme Clixtell le demande)
+CLIXTELL = """<!-- Clixtell Tracking Code -->
+<script type='text/javascript'>
+var script=document.createElement('script');
+var prefix=document.location.protocol;
+script.async=true;script.type='text/javascript';
+var target=prefix + '//scripts.clixtell.com/track.js';
+script.src=target;var elem=document.head;
+elem.appendChild(script);
+</script>
+"""
+
+
 def page(path, title, desc, body, ld=(), active=None, robots="index, follow", og_type="website"):
     canonical = URL + path
     nav = "".join(f'<a href="{u}"{" class=\"nav-urg\"" if u == "/emergency/" else ""}{" aria-current=\"page\"" if u == active else ""}>{"<i></i>" if u == "/emergency/" else ""}{E(l)}</a>' for l, u in NAV)
@@ -887,7 +903,7 @@ window.SLP_CONV={conv};
 <link rel="stylesheet" href="/assets/css/main.css?v={asset_v("assets/css/main.css")}">
 {ld_html}</head>
 <body>
-<div class="sky-scroll" aria-hidden="true"><i class="ss-night"></i><i class="ss-dusk"></i><i class="ss-horizon"></i></div>
+{CLIXTELL if CONFIG["clixtell"] else ""}<div class="sky-scroll" aria-hidden="true"><i class="ss-night"></i><i class="ss-dusk"></i><i class="ss-horizon"></i></div>
 {SPRITE}
 <div class="topbar">
   <div class="wrap tb-in">
@@ -913,7 +929,7 @@ window.SLP_CONV={conv};
 </main>
 {footer()}
 <div class="cookies" id="cookies" role="dialog" aria-label="Cookies" hidden>
-  <p>{t('<strong>Your privacy</strong> With your consent, we measure website traffic (Google Analytics, Google Tag Manager) to improve it. Nothing is loaded without your consent. <a href="/privacy/#cookies">Learn more</a>', '<strong>Votre vie privée</strong> Avec votre accord, nous mesurons la fréquentation du site (Google Analytics, Google Tag Manager) pour l\'améliorer. Rien n\'est chargé sans votre accord. <a href="/privacy/#cookies">En savoir plus</a>', '<strong>Su privacidad</strong> Con su consentimiento, medimos las visitas a la web (Google Analytics, Google Tag Manager) para mejorarla. No se carga nada sin su consentimiento. <a href="/privacy/#cookies">Más información</a>')}</p>
+  <p>{t('<strong>Your privacy</strong> With your consent, we measure website traffic (Google Analytics, Google Tag Manager) to improve it. These tools are only loaded with your consent; Clixtell, which protects our Google Ads from fraudulent clicks, is always active. <a href="/privacy/#cookies">Learn more</a>', '<strong>Votre vie privée</strong> Avec votre accord, nous mesurons la fréquentation du site (Google Analytics, Google Tag Manager) pour l\'améliorer. Ces outils ne sont chargés qu\'avec votre accord ; seul Clixtell, qui protège nos annonces Google contre les clics frauduleux, est toujours actif. <a href="/privacy/#cookies">En savoir plus</a>', '<strong>Su privacidad</strong> Con su consentimiento, medimos las visitas a la web (Google Analytics, Google Tag Manager) para mejorarla. Estas herramientas solo se cargan con su consentimiento; Clixtell, que protege nuestros anuncios de Google contra clics fraudulentos, está siempre activo. <a href="/privacy/#cookies">Más información</a>')}</p>
   <div><button type="button" class="btn btn-outline btn-sm" data-cookies="denied">{t("Decline", "Refuser", "Rechazar")}</button><button type="button" class="btn btn-navy btn-sm" data-cookies="granted">{t("Accept", "Accepter", "Aceptar")}</button></div>
 </div>
 <div class="dock">
@@ -1800,6 +1816,7 @@ def build_static():
 <h2>Purpose</h2><p>This data is used to organize the call-out and to issue the quote and invoice. It is never sold or passed on.</p>
 <h2>Form and WhatsApp</h2><p>Requests sent through the form are processed by Netlify Forms (our website host). WhatsApp messages are subject to WhatsApp's (Meta's) terms.</p>
 <h2 id="cookies">Cookies and analytics</h2><p>Only with your consent, this website uses <strong>Google Tag Manager</strong> and <strong>Google Analytics</strong> (Google Ireland Ltd) to measure traffic and the use of the call, WhatsApp and form buttons. Without consent, none of these tools is loaded.</p>
+<p><strong>Ad click fraud protection:</strong> on every page and for every visitor, this website uses <strong>Clixtell</strong> (clixtell.com) to detect fraudulent clicks on our Google Ads and to measure the calls generated by our ads. It collects technical data (IP address, browser and device, pages visited, ad click identifier). This processing is based on our legitimate interest in protecting our advertising budget against fraud.</p>
 <p>Your choice is stored for 6 months in your browser and can be changed at any time with the "Cookies" link at the bottom of each page.</p>
 <h2>Retention</h2><p>Billing data is kept for 10 years (legal requirement). Other data is deleted no later than 3 years after the last contact.</p>
 <h2>Your rights</h2><p>Under the GDPR, you have the right to access, correct, delete and object to the processing of your data. Write to {CONFIG["email"]}. You may also contact the French data protection authority (CNIL).</p>''',
@@ -1807,12 +1824,14 @@ def build_static():
 <h2>Finalité</h2><p>Ces données servent à organiser l'intervention et à établir le devis et la facture. Elles ne sont jamais vendues ni cédées.</p>
 <h2>Formulaire et WhatsApp</h2><p>Les demandes envoyées par le formulaire sont traitées par Netlify Forms (hébergeur du site). Les messages WhatsApp sont soumis aux conditions de WhatsApp (Meta).</p>
 <h2 id="cookies">Cookies et mesure d'audience</h2><p>Uniquement avec votre accord, ce site utilise <strong>Google Tag Manager</strong> et <strong>Google Analytics</strong> (Google Ireland Ltd) pour mesurer la fréquentation et l'utilisation des boutons d'appel, WhatsApp et formulaire. Sans accord, aucun de ces outils n'est chargé.</p>
+<p><strong>Protection contre la fraude aux clics :</strong> sur chaque page et pour chaque visiteur, ce site utilise <strong>Clixtell</strong> (clixtell.com) pour détecter les clics frauduleux sur nos annonces Google Ads et mesurer les appels générés par nos annonces. Il collecte des données techniques (adresse IP, navigateur et appareil, pages consultées, identifiant du clic publicitaire). Ce traitement repose sur notre intérêt légitime à protéger notre budget publicitaire contre la fraude.</p>
 <p>Votre choix est conservé 6 mois dans votre navigateur et peut être modifié à tout moment avec le lien « Cookies » en bas de chaque page.</p>
 <h2>Durée de conservation</h2><p>Les données de facturation sont conservées 10 ans (obligation légale). Les autres données sont supprimées au plus tard 3 ans après le dernier contact.</p>
 <h2>Vos droits</h2><p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition au traitement de vos données. Écrivez à {CONFIG["email"]}. Vous pouvez également saisir la CNIL.</p>''', f'''<h2>Datos recogidos</h2><p>Cuando nos contacta (teléfono, WhatsApp, email o formulario), solo recogemos lo necesario para atender su solicitud: nombre, número de teléfono, dirección de la intervención y descripción del problema.</p>
 <h2>Finalidad</h2><p>Estos datos sirven para organizar la intervención y para emitir el presupuesto y la factura. Nunca se venden ni se ceden.</p>
 <h2>Formulario y WhatsApp</h2><p>Las solicitudes enviadas por el formulario las gestiona Netlify Forms (el alojamiento de nuestra web). Los mensajes de WhatsApp están sujetos a las condiciones de WhatsApp (Meta).</p>
 <h2 id="cookies">Cookies y medición de audiencia</h2><p>Solo con su consentimiento, esta web utiliza <strong>Google Tag Manager</strong> y <strong>Google Analytics</strong> (Google Ireland Ltd) para medir las visitas y el uso de los botones de llamada, WhatsApp y formulario. Sin su consentimiento, no se carga ninguna de estas herramientas.</p>
+<p><strong>Protección contra el fraude de clics:</strong> en todas las páginas y para todos los visitantes, esta web utiliza <strong>Clixtell</strong> (clixtell.com) para detectar clics fraudulentos en nuestros anuncios de Google Ads y medir las llamadas generadas por nuestros anuncios. Recoge datos técnicos (dirección IP, navegador y dispositivo, páginas visitadas, identificador del clic publicitario). Este tratamiento se basa en nuestro interés legítimo en proteger nuestro presupuesto publicitario contra el fraude.</p>
 <p>Su elección se guarda durante 6 meses en su navegador y puede cambiarla en cualquier momento con el enlace «Cookies» al pie de cada página.</p>
 <h2>Conservación</h2><p>Los datos de facturación se conservan 10 años (obligación legal). Los demás datos se eliminan como máximo 3 años después del último contacto.</p>
 <h2>Sus derechos</h2><p>De acuerdo con el RGPD, tiene derecho de acceso, rectificación, supresión y oposición al tratamiento de sus datos. Escriba a {CONFIG["email"]}. También puede dirigirse a la autoridad francesa de protección de datos (CNIL).</p>'''),
