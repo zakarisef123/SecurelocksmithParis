@@ -16,7 +16,7 @@ SERVICES = [
         "nom": "Ouverture de porte",
         "court": "Ouverture de porte",
         "icon": "i-door",
-        "prix": "dès 110 € TTC",
+        "prix": "dès 110 € HT (132 € TTC)",
         "prix_num": 110,
         "phrase": "une ouverture de porte",
         "resume": "Porte claquée, clés oubliées à l'intérieur : ouverture en douceur, sans casse ni changement de serrure dans la plupart des cas.",
@@ -30,7 +30,7 @@ SERVICES = [
              "Pensez au gardien de l'immeuble, à un voisin de confiance ou à votre agence : quelqu'un possède peut-être un double. Évitez la carte bancaire et le tournevis : ils abîment le joint, la gâche ou le chant de la porte, et l'ouverture devient plus longue. Si un enfant est à l'intérieur ou si une casserole est sur le feu, dites-le-nous au téléphone : l'intervention est traitée en priorité."),
         ],
         "faq": [
-            ("Quel est le prix d'une ouverture de porte claquée à Paris ?", "110 € TTC en semaine en journée (8h–18h), 160 € en soirée (18h–22h, et de 8h à 22h le week-end et les jours fériés) et 220 € la nuit (22h–8h). Pour une porte fermée à clé, comptez à partir de 180 € en journée. Le prix est annoncé au téléphone, puis confirmé par un devis écrit avant l'intervention."),
+            ("Quel est le prix d'une ouverture de porte claquée à Paris ?", "110 € HT (132 € TTC) en semaine de 8h à 14h, 150 € (180 € TTC) de 14h à 18h, 160 € (192 € TTC) en soirée (18h–22h, et de 8h à 22h le week-end et les jours fériés) et 220 € (264 € TTC) la nuit (22h–8h). Pour une porte fermée à clé, comptez à partir de 180 € (216 € TTC) en semaine avant 14h. Le prix est annoncé au téléphone, puis confirmé par un devis écrit avant l'intervention."),
             ("Ma serrure sera-t-elle abîmée ?", "Dans l'immense majorité des cas, non : une porte claquée s'ouvre sans laisser de trace. Si un perçage devenait nécessaire, le serrurier vous expliquerait pourquoi et vous en donnerait le prix avant, et vous resteriez libre de refuser."),
             ("Combien de temps faut-il pour ouvrir ?", "Souvent moins de dix minutes pour une porte claquée. Une porte blindée ou fermée à clé peut demander davantage."),
         ],
@@ -41,7 +41,7 @@ SERVICES = [
         "nom": "Déblocage de serrure",
         "court": "Serrure bloquée",
         "icon": "i-lock",
-        "prix": "dès 180 € TTC",
+        "prix": "dès 180 € HT (216 € TTC)",
         "prix_num": 180,
         "phrase": "un déblocage de serrure",
         "resume": "Clé qui ne tourne plus, cylindre grippé, pêne coincé : diagnostic sur place et réparation plutôt que remplacement.",
@@ -91,7 +91,7 @@ SERVICES = [
         "nom": "Changement de serrure et de cylindre",
         "court": "Changement de serrure",
         "icon": "i-cyl",
-        "prix": "dès 160 € TTC",
+        "prix": "dès 160 € HT (192 € TTC)",
         "prix_num": 160,
         "phrase": "un changement de serrure",
         "resume": "Clés perdues ou volées, emménagement, serrure usée : cylindre neuf ou serrure multipoints A2P posés le jour même.",
@@ -105,7 +105,7 @@ SERVICES = [
              "Le serrurier vous présente plusieurs gammes, du standard à la haute sécurité certifiée, avec un prix tout compris (pièce et pose). Vous choisissez, il installe, puis vous remet la facture, les clés neuves et la carte de propriété."),
         ],
         "faq": [
-            ("Combien coûte un changement de cylindre ?", "À partir de 160 € TTC en semaine en journée (8h–18h), 210 € en soirée (18h–22h, et de 8h à 22h le week-end et les jours fériés) et 230 € la nuit (22h–8h). Une serrure complète démarre à 250 €. Le prix final dépend de la marque et du niveau de sécurité choisis : un devis détaillé vous est remis avant."),
+            ("Combien coûte un changement de cylindre ?", "À partir de 160 € HT (192 € TTC) en semaine de 8h à 14h, 210 € (252 € TTC) l'après-midi et en soirée (14h–22h, et de 8h à 22h le week-end et les jours fériés) et 230 € (276 € TTC) la nuit (22h–8h). Une serrure complète démarre à 250 € (300 € TTC). Le prix final dépend de la marque et du niveau de sécurité choisis : un devis détaillé vous est remis avant."),
             ("Dois-je changer la serrure après un vol de clés ?", "Oui, surtout si des papiers portant votre adresse ont disparu en même temps. Selon votre contrat, votre assurance peut prendre en charge le remplacement."),
             ("Locataire ou propriétaire : qui paie ?", "La perte des clés est en général à la charge du locataire, le remplacement d'une serrure vétuste plutôt à celle du propriétaire. Votre bail fait foi."),
         ],
@@ -166,7 +166,7 @@ SERVICES = [
         "nom": "Blindage de porte",
         "court": "Blindage de porte",
         "icon": "i-shield",
-        "prix": "dès 2 300 € TTC",
+        "prix": "dès 2 300 € HT (2 760 € TTC)",
         "prix_num": 2300,
         "phrase": "le blindage d'une porte",
         "resume": "Renforcez votre porte existante : tôle d'acier, serrure multipoints et cornières anti-pinces, sans changer son aspect côté palier.",
@@ -180,7 +180,7 @@ SERVICES = [
              "Nous venons mesurer votre porte, contrôler le bâti et vous présenter plusieurs niveaux de protection. Le devis est gratuit et précise le matériel, le prix posé et le délai."),
         ],
         "faq": [
-            ("Combien coûte un blindage de porte à Paris ?", "À partir de 2 300 € TTC posé, selon les dimensions, le nombre de points de fermeture et la serrure choisie. Le prix exact figure sur un devis gratuit établi après visite."),
+            ("Combien coûte un blindage de porte à Paris ?", "À partir de 2 300 € HT (2 760 € TTC) posé, selon les dimensions, le nombre de points de fermeture et la serrure choisie. Le prix exact figure sur un devis gratuit établi après visite."),
             ("Faut-il l'accord de la copropriété ?", "La face extérieure de la porte donne sur les parties communes. Un blindage qui conserve l'aspect côté palier pose rarement problème, mais vérifiez votre règlement de copropriété."),
             ("Combien de temps dure la pose ?", "En général une journée : votre porte est fermée et sécurisée le soir même."),
         ],
@@ -191,7 +191,7 @@ SERVICES = [
         "nom": "Pose de porte blindée",
         "court": "Porte blindée",
         "icon": "i-door",
-        "prix": "dès 3 350 € TTC",
+        "prix": "dès 3 350 € HT (4 020 € TTC)",
         "prix_num": 3350,
         "phrase": "la pose d'une porte blindée",
         "resume": "Bloc-porte blindé certifié A2P BP1, BP2 ou BP3 : porte, huisserie et serrure multipoints conçues ensemble, posées sur mesure.",
@@ -205,7 +205,7 @@ SERVICES = [
              "Visite et prise de cotes, devis détaillé, commande sur mesure, puis pose, en général en une journée, avec évacuation de l'ancienne porte. Le délai de fabrication figure sur le devis ; si besoin, nous sécurisons votre porte actuelle en attendant."),
         ],
         "faq": [
-            ("Quel budget pour une porte blindée ?", "À partir de 3 350 € TTC posée. Le prix dépend du niveau de certification, des dimensions et de la finition : un devis gratuit vous est remis après visite."),
+            ("Quel budget pour une porte blindée ?", "À partir de 3 350 € HT (4 020 € TTC) posée. Le prix dépend du niveau de certification, des dimensions et de la finition : un devis gratuit vous est remis après visite."),
             ("Blindage ou bloc-porte : que choisir ?", "Si votre porte et son bâti sont en bon état, le blindage suffit souvent. Si le bâti est fragile ou abîmé, le bloc-porte est plus sûr. Nous vous conseillons après avoir vu votre porte."),
             ("La pose fait-elle beaucoup de dégâts ?", "Non : l'ancienne huisserie est déposée proprement, le bloc-porte est ajusté, puis les finitions sont reprises. Nous protégeons le palier et l'appartement pendant les travaux."),
         ],
@@ -216,7 +216,7 @@ SERVICES = [
         "nom": "Porte de cave blindée",
         "court": "Porte de cave",
         "icon": "i-lock",
-        "prix": "dès 1 550 € TTC",
+        "prix": "dès 1 550 € HT (1 860 € TTC)",
         "prix_num": 1550,
         "phrase": "une porte de cave blindée",
         "resume": "Cave forcée ou mal protégée : bloc-porte de cave en acier avec serrure de sûreté, fabriqué aux dimensions de votre ouverture.",
@@ -230,7 +230,7 @@ SERVICES = [
              "Les caves se trouvant dans les parties communes, il est conseillé d'informer le syndic avant de remplacer la porte. Nous pouvons vous fournir un descriptif technique."),
         ],
         "faq": [
-            ("Combien coûte une porte de cave blindée ?", "À partir de 1 550 € TTC posée, selon les dimensions et la serrure. Devis gratuit après visite."),
+            ("Combien coûte une porte de cave blindée ?", "À partir de 1 550 € HT (1 860 € TTC) posée, selon les dimensions et la serrure. Devis gratuit après visite."),
             ("Peut-on simplement changer la serrure de la cave ?", "Oui. Si la porte est saine, une serrure neuve ou l'ajout d'un verrou de sûreté peut suffire : nous vous le dirons sur place."),
             ("Ma cave a été forcée cette nuit", "Appelez-nous : nous sécurisons l'accès rapidement, sur devis, et vous remettons une facture pour votre assurance."),
         ],
@@ -241,7 +241,7 @@ SERVICES = [
         "nom": "Serrure de boîte aux lettres",
         "court": "Boîte aux lettres",
         "icon": "i-mail",
-        "prix": "dès 110 € TTC",
+        "prix": "dès 110 € HT (132 € TTC)",
         "prix_num": 110,
         "phrase": "le changement d'une serrure de boîte aux lettres",
         "resume": "Clé perdue, serrure cassée ou emménagement : nous remplaçons la serrure de votre boîte aux lettres, clés neuves fournies.",
@@ -255,7 +255,7 @@ SERVICES = [
              "Si vous avez perdu tout votre trousseau, pensez aussi au cylindre de votre porte d'entrée et à votre cave : nous pouvons tout traiter lors du même passage."),
         ],
         "faq": [
-            ("Combien coûte le changement d'une serrure de boîte aux lettres ?", "110 € TTC pour un modèle standard. Les modèles spécifiques font l'objet d'un devis gratuit."),
+            ("Combien coûte le changement d'une serrure de boîte aux lettres ?", "110 € HT (132 € TTC) pour un modèle standard. Les modèles spécifiques font l'objet d'un devis gratuit."),
             ("Locataire ou propriétaire : qui paie ?", "La perte de clé est généralement à la charge du locataire, l'usure plutôt à celle du propriétaire. Votre bail fait foi."),
             ("Intervenez-vous sur les boîtes à badge ou à code ?", "Selon le modèle, oui. Envoyez-nous une photo sur WhatsApp pour vérifier."),
         ],
@@ -266,12 +266,12 @@ SERVICES = [
 # Urgences 24h/24 : (situation, service lié, prix affiché par tranche, conseil en attendant)
 # ---------------------------------------------------------------------------
 URGENCES = [
-    ("Porte claquée, clés à l'intérieur", "door-opening", ("110 €", "160 €", "220 €"), "N'utilisez ni carte bancaire ni tournevis : vous abîmeriez la gâche."),
-    ("Porte fermée à clé, clés perdues", "door-opening", ("dès 180 €", "dès 250 €", "dès 280 €"), "Demandez au gardien ou à un voisin s'il garde un double."),
-    ("Serrure bloquée, la clé ne tourne plus", "jammed-lock", ("180 €", "250 €", "280 €"), "Ne forcez pas : vous risquez de casser la clé dans le cylindre."),
+    ("Porte claquée, clés à l'intérieur", "door-opening", ("110 €", "150 €", "160 €", "220 €"), "N'utilisez ni carte bancaire ni tournevis : vous abîmeriez la gâche."),
+    ("Porte fermée à clé, clés perdues", "door-opening", ("dès 180 €", "dès 250 €", "dès 250 €", "dès 280 €"), "Demandez au gardien ou à un voisin s'il garde un double."),
+    ("Serrure bloquée, la clé ne tourne plus", "jammed-lock", ("180 €", "250 €", "250 €", "280 €"), "Ne forcez pas : vous risquez de casser la clé dans le cylindre."),
     ("Clé cassée dans la serrure", "broken-key", "quote", "Ne poussez pas le morceau plus loin et n'utilisez jamais de colle."),
     ("Cambriolage, porte forcée", "break-in-repair", "quote", "Appelez la police (17) et ne touchez à rien avant son arrivée."),
-    ("Clés volées : changer le cylindre", "lock-replacement", ("dès 160 €", "dès 210 €", "dès 230 €"), "Si vos papiers ont été volés avec, faites changer le cylindre aujourd'hui."),
+    ("Clés volées : changer le cylindre", "lock-replacement", ("dès 160 €", "dès 210 €", "dès 210 €", "dès 230 €"), "Si vos papiers ont été volés avec, faites changer le cylindre aujourd'hui."),
     ("Serrure connectée en panne", "smart-lock", "quote", "Cherchez votre clé mécanique de secours avant d'appeler."),
     ("Cave forcée", "cellar-door", "quote", "Prévenez le syndic : d'autres caves ont peut-être été visitées."),
 ]
@@ -344,19 +344,19 @@ ARRONDISSEMENTS = {
 }
 
 # ---------------------------------------------------------------------------
-# Grille tarifaire (TTC) : prestation, journée (semaine 8h–18h), soirée (semaine 18h–22h ; week-end et fériés 8h–22h), nuit 22h–8h
+# Grille tarifaire (HT) : prestation, journée (semaine 8h–14h), après-midi (semaine 14h–18h), soirée (semaine 18h–22h ; week-end et fériés 8h–22h), nuit 22h–8h
 # None = sur devis pour cette tranche horaire. « À partir de … » = prix de départ.
 # ---------------------------------------------------------------------------
 TARIFS = [
-    ("Ouverture de porte claquée", "110 €", "160 €", "220 €"),
-    ("Ouverture de porte fermée à clé", "À partir de 180 €", "À partir de 250 €", "À partir de 280 €"),
-    ("Serrure bloquée, clé qui ne tourne plus", "180 €", "250 €", "280 €"),
-    ("Changement de cylindre", "À partir de 160 €", "À partir de 210 €", "À partir de 230 €"),
-    ("Remplacement de serrure", "À partir de 250 €", None, None),
-    ("Blindage de porte", "À partir de 2 300 €", None, None),
-    ("Bloc-porte blindé complet", "À partir de 3 350 €", None, None),
-    ("Bloc-porte de cave", "À partir de 1 550 €", None, None),
-    ("Serrure de boîte aux lettres (modèle standard)", "110 €", None, None),
+    ("Ouverture de porte claquée", "110 €", "150 €", "160 €", "220 €"),
+    ("Ouverture de porte fermée à clé", "À partir de 180 €", "À partir de 250 €", "À partir de 250 €", "À partir de 280 €"),
+    ("Serrure bloquée, clé qui ne tourne plus", "180 €", "250 €", "250 €", "280 €"),
+    ("Changement de cylindre", "À partir de 160 €", "À partir de 210 €", "À partir de 210 €", "À partir de 230 €"),
+    ("Remplacement de serrure", "À partir de 250 €", None, None, None),
+    ("Blindage de porte", "À partir de 2 300 €", None, None, None),
+    ("Bloc-porte blindé complet", "À partir de 3 350 €", None, None, None),
+    ("Bloc-porte de cave", "À partir de 1 550 €", None, None, None),
+    ("Serrure de boîte aux lettres (modèle standard)", "110 €", None, None, None),
 ]
 
 # Marques (nom, fichier logo dans assets/img/marques/, catégorie)
@@ -472,9 +472,9 @@ COMPARATIF = [
 
 CHARTE = [
     ("i-euro", "1. Le prix vous est annoncé avant le déplacement",
-     "Au téléphone, nous vous posons quelques questions simples : la porte est-elle claquée ou fermée à clé ? Blindée ou non ? Quel type de serrure ? À partir de vos réponses, nous vous annonçons un prix TTC, selon l'heure d'intervention. Ce prix correspond à notre grille tarifaire, publiée sur ce site. Si vous préférez, envoyez une photo de votre porte sur WhatsApp : l'estimation sera encore plus précise."),
+     "Au téléphone, nous vous posons quelques questions simples : la porte est-elle claquée ou fermée à clé ? Blindée ou non ? Quel type de serrure ? À partir de vos réponses, nous vous annonçons un prix HT, avec son montant TTC (TVA 20 %), selon l'heure d'intervention. Ce prix correspond à notre grille tarifaire, publiée sur ce site. Si vous préférez, envoyez une photo de votre porte sur WhatsApp : l'estimation sera encore plus précise."),
     ("i-file", "2. Un devis écrit et signé avant toute intervention",
-     "Sur place, le serrurier constate la situation et vous remet un devis détaillé : nature de l'intervention, matériel éventuel, prix TTC. Vous le lisez, vous posez vos questions, vous signez. Pas avant. C'est une obligation réglementaire (arrêté du 24 janvier 2017) que nous appliquons à chaque intervention, sans exception, y compris la nuit."),
+     "Sur place, le serrurier constate la situation et vous remet un devis détaillé : nature de l'intervention, matériel éventuel, prix HT et TTC. Vous le lisez, vous posez vos questions, vous signez. Pas avant. C'est une obligation réglementaire (arrêté du 24 janvier 2017) que nous appliquons à chaque intervention, sans exception, y compris la nuit."),
     ("i-door", "3. Pas de casse inutile, pas de remplacement inutile",
      "Une porte claquée s'ouvre presque toujours sans dégât. Nous utilisons d'abord les techniques d'ouverture fine (lames, crochetage, contournement du cylindre). Si un perçage ou un remplacement devient nécessaire, le serrurier vous explique pourquoi, vous montre la pièce en cause et vous indique le prix avant de le faire. Vous restez libre de refuser."),
     ("i-shield", "4. Du matériel de qualité, adapté à votre porte",
@@ -495,7 +495,7 @@ INCLUS = [
     "Le diagnostic et les explications sur place",
     "Le devis écrit, gratuit et sans engagement",
     "La facture détaillée pour votre assurance",
-    "La TVA : nos prix sont toujours affichés TTC",
+    "La TVA : nos prix sont affichés HT, avec le montant TTC (TVA 20 %) à côté de chaque prix",
 ]
 
 REALISATIONS = {}
@@ -519,8 +519,8 @@ WA_MSG = "Bonjour, j'ai besoin d'un serrurier à Paris."
 NAV = [("Urgence", "/emergency/"), ("Services", "/services/"), ("Tarifs", "/prices/"), ("Nos engagements", "/our-commitments/"),
        ("Arrondissements", "/locksmith-paris/"), ("Contact", "/contact/")]
 
-SLOTS = [("jour", "i-sun", "Journée", "8h – 18h"), ("soir", "i-sunset", "Soirée", "18h – 22h"), ("nuit", "i-moon", "Nuit", "22h – 8h")]
-SLOTS_WE = {"jour": "en semaine uniquement", "soir": "8h – 22h", "nuit": "22h – 8h"}
+SLOTS = [("jour", "i-sun", "Journée", "8h – 14h"), ("aprem", "i-sun-low", "Après-midi", "14h – 18h"), ("soir", "i-sunset", "Soirée", "18h – 22h"), ("nuit", "i-moon", "Nuit", "22h – 8h")]
+SLOTS_WE = {"jour": "en semaine uniquement", "aprem": "en semaine uniquement", "soir": "8h – 22h", "nuit": "22h – 8h"}
 WEEKEND_NOTE = "<b>Week-ends et jours fériés :</b> le samedi, le dimanche et les jours fériés, le tarif minimum appliqué est celui de la Soirée (18h–22h) ; si l'intervention a lieu sur la tranche Nuit (22h–8h), c'est le tarif de Nuit qui s'applique."
 
 PARIS_BG = {
@@ -531,7 +531,7 @@ PARIS_BG = {
 }
 
 HOME_FAQ = [
-    ("Combien coûte l'ouverture d'une porte à Paris ?", "Une porte claquée est ouverte pour 110 € TTC en semaine en journée (8h–18h), 160 € en soirée et le week-end, et 220 € la nuit. Le prix est annoncé au téléphone, puis confirmé par un devis écrit avant toute intervention."),
+    ("Combien coûte l'ouverture d'une porte à Paris ?", "Une porte claquée est ouverte pour 110 € HT (132 € TTC) en semaine de 8h à 14h, 150 € (180 € TTC) de 14h à 18h, 160 € (192 € TTC) en soirée et le week-end, et 220 € (264 € TTC) la nuit. Le prix est annoncé au téléphone, puis confirmé par un devis écrit avant toute intervention."),
     ("Intervenez-vous dans tout Paris ?", "Oui, dans les 20 arrondissements, du 1er au 20e, 24h/24 et 7j/7, jours fériés compris. Nos serruriers sont répartis dans la ville pour arriver rapidement chez vous."),
     ("En combien de temps pouvez-vous arriver ?", "Environ 30 minutes en moyenne dans Paris. Le délai exact dépend de la circulation et vous est annoncé au téléphone avant le départ du serrurier."),
     ("Le devis est-il gratuit ?", "Oui, gratuit et sans engagement. Rien n'est fait sans votre signature, et vous restez libre de refuser."),
@@ -552,24 +552,24 @@ ARR_INTROS = [
 URG_FAQ = [
     ("Venez-vous vraiment la nuit et le dimanche ?", "Oui, 24h/24 et 7j/7, jours fériés compris. Le tarif de nuit (22h–8h) vous est annoncé au téléphone avant le départ du serrurier."),
     ("En combien de temps pouvez-vous arriver ?", "Environ 30 minutes en moyenne dans Paris. Le délai exact dépend de la circulation et vous est annoncé au téléphone."),
-    ("Combien coûte une ouverture de porte en urgence ?", "110 € TTC en semaine en journée, 160 € en soirée et le week-end, 220 € la nuit pour une porte claquée. Une porte fermée à clé démarre à 180 € en journée."),
+    ("Combien coûte une ouverture de porte en urgence ?", "110 € HT (132 € TTC) en semaine de 8h à 14h, 150 € (180 € TTC) de 14h à 18h, 160 € (192 € TTC) en soirée et le week-end, 220 € (264 € TTC) la nuit pour une porte claquée. Une porte fermée à clé démarre à 180 € (216 € TTC) en semaine avant 14h."),
     ("Que dois-je préparer pour l'arrivée du serrurier ?", "Si possible, une pièce d'identité ou un justificatif de domicile : le serrurier doit s'assurer que vous êtes bien l'occupant. Si vos papiers sont à l'intérieur, un voisin, le gardien ou votre hôte peut se porter garant."),
     ("Puis-je refuser le devis sur place ?", "Oui. Le devis est gratuit et sans engagement : si vous le refusez, rien n'est fait."),
 ]
 
 # Guide d'urgence : situation -> prix par tranche horaire (None = sur devis), service lié, conseil
 GUIDE = [
-    ("slammed", "Porte claquée, clés à l'intérieur", "door-opening", (110, 160, 220), False,
+    ("slammed", "Porte claquée, clés à l'intérieur", "door-opening", (110, 150, 160, 220), False,
      "N'essayez pas la carte bancaire ou le tournevis sur le demi-tour : vous abîmeriez la gâche. La plupart des portes claquées s'ouvrent en quelques minutes, sans dégât."),
-    ("locked", "Porte fermée à clé, clés perdues", "door-opening", (180, 250, 280), True,
+    ("locked", "Porte fermée à clé, clés perdues", "door-opening", (180, 250, 250, 280), True,
      "Demandez au gardien ou à un voisin s'il garde un double. L'ouverture sans casse reste possible dans de nombreux cas."),
-    ("jammed", "Serrure bloquée, la clé ne tourne plus", "jammed-lock", (180, 250, 280), False,
+    ("jammed", "Serrure bloquée, la clé ne tourne plus", "jammed-lock", (180, 250, 250, 280), False,
      "Arrêtez de forcer sur la clé : vous risquez de la casser dans le cylindre. Ne mettez pas d'huile dans la serrure."),
     ("broken", "Clé cassée dans la serrure", "broken-key", None, False,
      "Ne poussez pas le morceau plus loin et n'utilisez jamais de colle. S'il dépasse, tirez-le bien droit avec une pince fine."),
     ("burglary", "Cambriolage, porte forcée", "break-in-repair", None, False,
      "N'entrez pas si quelqu'un est peut-être encore à l'intérieur : appelez la police (17). Ne touchez à rien avant son arrivée."),
-    ("stolen", "Clés volées, changer le cylindre", "lock-replacement", (160, 210, 230), True,
+    ("stolen", "Clés volées, changer le cylindre", "lock-replacement", (160, 210, 210, 230), True,
      "Si votre pièce d'identité ou votre adresse a été volée avec les clés, faites changer le cylindre aujourd'hui."),
     ("smart", "Serrure connectée en panne", "smart-lock", None, False,
      "Cherchez votre clé mécanique de secours et vérifiez si l'application signale une batterie faible."),
@@ -652,7 +652,7 @@ SVC_LOCAL = {
     },
     "mailbox-lock": {
         "intros": [
-            "Clé de boîte aux lettres perdue {a} ? Nous remplaçons la serrure par un modèle compatible avec des clés neuves, pour 110 € TTC sur un modèle standard.",
+            "Clé de boîte aux lettres perdue {a} ? Nous remplaçons la serrure par un modèle compatible avec des clés neuves, pour 110 € HT (132 € TTC) sur un modèle standard.",
             "Vous venez d'emménager {a} et ne savez pas qui a la clé de la boîte aux lettres ? Changer la serrure prend peu de temps et protège votre courrier.",
             "Serrure de boîte aux lettres forcée ou bloquée {a} : nous l'ouvrons sans abîmer le portillon et posons une serrure neuve.",
         ],
