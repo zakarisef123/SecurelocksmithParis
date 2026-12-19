@@ -22,7 +22,7 @@
   }
 
   // Grille tarifaire : tranche de l'heure actuelle à Paris.
-  // Semaine : jour 8h-18h, soir 18h-22h, nuit 22h-8h. Samedi, dimanche et jours fériés : soir 8h-22h, nuit 22h-8h.
+  // Semaine : jour 8h-14h, après-midi 14h-18h, soir 18h-22h, nuit 22h-8h. Samedi, dimanche et jours fériés : soir 8h-22h, nuit 22h-8h.
   var h, dow, y, mo, d;
   try {
     var parts = {};
@@ -44,7 +44,7 @@
     return diff === 1 || diff === 39 || diff === 50;
   }
   var isHoliday = holiday(y, mo, d), offDay = dow === 0 || dow === 6 || isHoliday;
-  var current = offDay ? (h >= 8 && h < 22 ? "soir" : "nuit") : (h >= 8 && h < 18 ? "jour" : (h >= 18 && h < 22 ? "soir" : "nuit"));
+  var current = offDay ? (h >= 8 && h < 22 ? "soir" : "nuit") : (h >= 8 && h < 14 ? "jour" : h >= 14 && h < 18 ? "aprem" : h >= 18 && h < 22 ? "soir" : "nuit");
   var dayName = FR
     ? (isHoliday ? "un jour férié" : ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"][dow])
     : ES
@@ -53,21 +53,21 @@
   function fmtH(x){ return FR ? x + "h" : ES ? x + ":00" : (x % 12 || 12) + (x < 12 ? "am" : "pm"); }
   var labels = FR
     ? (offDay
-      ? {jour:"de journée (en semaine uniquement)", soir:"de soirée (8h – 22h le week-end et les jours fériés)", nuit:"de nuit (22h – 8h)"}
-      : {jour:"de journée (8h – 18h)", soir:"de soirée (18h – 22h)", nuit:"de nuit (22h – 8h)"})
+      ? {jour:"de journée (en semaine uniquement)", aprem:"d'après-midi (en semaine uniquement)", soir:"de soirée (8h – 22h le week-end et les jours fériés)", nuit:"de nuit (22h – 8h)"}
+      : {jour:"de journée (8h – 14h)", aprem:"d'après-midi (14h – 18h)", soir:"de soirée (18h – 22h)", nuit:"de nuit (22h – 8h)"})
     : ES
     ? (offDay
-      ? {jour:"de día (solo entre semana)", soir:"de tarde (8:00 – 22:00 los fines de semana y festivos)", nuit:"de noche (22:00 – 8:00)"}
-      : {jour:"de día (8:00 – 18:00)", soir:"de tarde (18:00 – 22:00)", nuit:"de noche (22:00 – 8:00)"})
+      ? {jour:"de día (solo entre semana)", aprem:"de tarde (solo entre semana)", soir:"de tarde-noche (8:00 – 22:00 los fines de semana y festivos)", nuit:"de noche (22:00 – 8:00)"}
+      : {jour:"de día (8:00 – 14:00)", aprem:"de tarde (14:00 – 18:00)", soir:"de tarde-noche (18:00 – 22:00)", nuit:"de noche (22:00 – 8:00)"})
     : (offDay
-      ? {jour:"day (weekdays only)", soir:"evening (8am – 10pm on weekends and public holidays)", nuit:"night (10pm – 8am)"}
-      : {jour:"day (8am – 6pm)", soir:"evening (6pm – 10pm)", nuit:"night (10pm – 8am)"});
+      ? {jour:"day (weekdays only)", aprem:"afternoon (weekdays only)", soir:"evening (8am – 10pm on weekends and public holidays)", nuit:"night (10pm – 8am)"}
+      : {jour:"day (8am – 2pm)", aprem:"afternoon (2pm – 6pm)", soir:"evening (6pm – 10pm)", nuit:"night (10pm – 8am)"});
   var nowTxt = FR ? "Il est " + fmtH(h) + ", " + dayName + ", à Paris"
              : ES ? "En París son las " + fmtH(h) + " del " + dayName
              : "It is " + fmtH(h) + " on " + dayName + " in Paris";
   if (offDay) document.querySelectorAll("small[data-h-we]").forEach(function(sm){
     sm.textContent = sm.getAttribute("data-h-we");
-    var btn = sm.closest("button"); if (btn && btn.getAttribute("data-slot") === "jour") btn.classList.add("is-off");
+    var btn = sm.closest("button"); if (btn && /^(jour|aprem)$/.test(btn.getAttribute("data-slot"))) btn.classList.add("is-off");
   });
   // Cartes d'urgence de l'accueil : prix de la tranche actuelle
   document.querySelectorAll(".urg-p .up[data-slot]").forEach(function(v){ v.hidden = v.getAttribute("data-slot") !== current; });
@@ -137,18 +137,18 @@
   document.querySelectorAll("[data-guide]").forEach(function(g){
     var data = {};
     try { data = JSON.parse(document.getElementById("guide-data").textContent); } catch(e) {}
-    var sit = null, slot = current, idx = {jour:0, soir:1, nuit:2};
+    var sit = null, slot = current, idx = {jour:0, aprem:1, soir:2, nuit:3};
     var slotNames = FR
       ? (offDay
-        ? {jour:"Tarif de journée (en semaine uniquement)", soir:"Tarif week-end et jours fériés (8h–22h)", nuit:"Tarif de nuit (22h–8h)"}
-        : {jour:"Tarif de journée (8h–18h)", soir:"Tarif de soirée (18h–22h)", nuit:"Tarif de nuit (22h–8h)"})
+        ? {jour:"Tarif de journée (en semaine uniquement)", aprem:"Tarif d'après-midi (en semaine uniquement)", soir:"Tarif week-end et jours fériés (8h–22h)", nuit:"Tarif de nuit (22h–8h)"}
+        : {jour:"Tarif de journée (8h–14h)", aprem:"Tarif d'après-midi (14h–18h)", soir:"Tarif de soirée (18h–22h)", nuit:"Tarif de nuit (22h–8h)"})
       : ES
       ? (offDay
-        ? {jour:"Tarifa de día (solo entre semana)", soir:"Tarifa de fin de semana y festivos (8:00–22:00)", nuit:"Tarifa de noche (22:00–8:00)"}
-        : {jour:"Tarifa de día (8:00–18:00)", soir:"Tarifa de tarde (18:00–22:00)", nuit:"Tarifa de noche (22:00–8:00)"})
+        ? {jour:"Tarifa de día (solo entre semana)", aprem:"Tarifa de tarde (solo entre semana)", soir:"Tarifa de fin de semana y festivos (8:00–22:00)", nuit:"Tarifa de noche (22:00–8:00)"}
+        : {jour:"Tarifa de día (8:00–14:00)", aprem:"Tarifa de tarde (14:00–18:00)", soir:"Tarifa de tarde-noche (18:00–22:00)", nuit:"Tarifa de noche (22:00–8:00)"})
       : (offDay
-        ? {jour:"Daytime rate (weekdays only)", soir:"Weekend & holiday rate (8am–10pm)", nuit:"Night rate (10pm–8am)"}
-        : {jour:"Daytime rate (8am–6pm)", soir:"Evening rate (6pm–10pm)", nuit:"Night rate (10pm–8am)"});
+        ? {jour:"Daytime rate (weekdays only)", aprem:"Afternoon rate (weekdays only)", soir:"Weekend & holiday rate (8am–10pm)", nuit:"Night rate (10pm–8am)"}
+        : {jour:"Daytime rate (8am–2pm)", aprem:"Afternoon rate (2pm–6pm)", soir:"Evening rate (6pm–10pm)", nuit:"Night rate (10pm–8am)"});
     var auto = g.querySelector(".gd-auto");
     if (auto) {
       auto.textContent = FR ? "· il est " + fmtH(h) + ", " + dayName + ", à Paris : nous l'avons choisie pour vous"
@@ -169,7 +169,8 @@
         q("price").textContent = FR ? (d.from ? "dès " : "") + d.prices[idx[slot]] + "\u00a0€"
                               : ES ? (d.from ? "desde " : "") + d.prices[idx[slot]] + "\u00a0€"
                               : (d.from ? "from " : "") + "€" + d.prices[idx[slot]];
-        q("note").textContent = tr("incl. VAT · ", "TTC · ", "IVA incl. · ") + slotNames[slot] + tr(" · confirmed on the phone", " · confirmé au téléphone", " · confirmado por teléfono");
+        var ttc = Math.round(d.prices[idx[slot]] * 1.2);
+        q("note").textContent = tr("excl. VAT (€" + ttc + " incl. VAT) · ", "HT (" + ttc + "\u00a0€ TTC) · ", "sin IVA (" + ttc + "\u00a0€ IVA incl.) · ") + slotNames[slot] + tr(" · confirmed on the phone", " · confirmé au téléphone", " · confirmado por teléfono");
       } else {
         q("price").textContent = tr("Free quote", "Devis gratuit", "Presupuesto gratuito");
         q("note").textContent = tr("The price depends on your lock: we give it on the phone before we travel.", "Le prix dépend de votre serrure : nous vous l'annonçons au téléphone avant de nous déplacer.", "El precio depende de su cerradura: se lo anunciamos por teléfono antes de desplazarnos.");

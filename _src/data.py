@@ -14,7 +14,7 @@ SERVICES = [
         "nom": "Lockout & door opening",
         "court": "Door opening",
         "icon": "i-door",
-        "prix": "from €110",
+        "prix": "from €110 excl. VAT (€132 incl. VAT)",
         "prix_num": 110,
         "phrase": "a door opening",
         "resume": "Locked out, keys left inside: we open your door gently, with no damage and no lock change in most cases.",
@@ -28,7 +28,7 @@ SERVICES = [
              "Think of the building caretaker (gardien), a trusted neighbor or your letting agency: someone may have a spare key. Avoid the credit-card trick and screwdrivers: they damage the seal, the strike plate or the edge of the door, and make the job longer. If a child is inside or something is cooking on the stove, tell us on the phone and we will treat your call as a priority."),
         ],
         "faq": [
-            ("How much does it cost to open a slammed door in Paris?", "€110 incl. VAT on weekdays (8am–6pm), €160 in the evening (6pm–10pm, and 8am–10pm on weekends and public holidays) and €220 at night (10pm–8am). For a door locked with a key, prices start at €180 during the day. The price is given on the phone, then confirmed in a written quote before we start."),
+            ("How much does it cost to open a slammed door in Paris?", "€110 excl. VAT (€132 incl. VAT) on weekdays from 8am to 2pm, €150 (€180 incl. VAT) from 2pm to 6pm, €160 (€192 incl. VAT) in the evening (6pm–10pm, and 8am–10pm on weekends and public holidays) and €220 (€264 incl. VAT) at night (10pm–8am). For a door locked with a key, prices start at €180 (€216 incl. VAT) on weekdays before 2pm. The price is given on the phone, then confirmed in a written quote before we start."),
             ("Will my lock be damaged?", "In the vast majority of cases, no: a slammed door opens without leaving a mark. If drilling became necessary, the locksmith would explain why and give you the price beforehand, and you would remain free to say no."),
             ("How long does it take?", "Often less than ten minutes for a slammed door. An armored door or a door locked with a key can take longer."),
         ],
@@ -39,7 +39,7 @@ SERVICES = [
         "nom": "Jammed lock repair",
         "court": "Jammed lock",
         "icon": "i-lock",
-        "prix": "from €180",
+        "prix": "from €180 excl. VAT (€216 incl. VAT)",
         "prix_num": 180,
         "phrase": "a jammed lock repair",
         "resume": "Key won't turn, stiff cylinder, stuck bolt: on-site diagnosis and repair rather than replacement.",
@@ -89,7 +89,7 @@ SERVICES = [
         "nom": "Lock & cylinder replacement",
         "court": "Lock replacement",
         "icon": "i-cyl",
-        "prix": "from €160",
+        "prix": "from €160 excl. VAT (€192 incl. VAT)",
         "prix_num": 160,
         "phrase": "a lock replacement",
         "resume": "Lost or stolen keys, moving in, worn lock: new cylinder or A2P multi-point lock fitted the same day.",
@@ -103,7 +103,7 @@ SERVICES = [
              "The locksmith shows you several ranges, from standard to certified high security, with an all-inclusive price (part and fitting). You choose, he installs it, then hands you the invoice, the new keys and the ownership card."),
         ],
         "faq": [
-            ("How much does a cylinder replacement cost?", "From €160 incl. VAT on weekdays (8am–6pm), €210 in the evening (6pm–10pm, and 8am–10pm on weekends and public holidays) and €230 at night (10pm–8am). A complete lock starts at €250. The final price depends on the brand and security level you choose: a detailed quote is given beforehand."),
+            ("How much does a cylinder replacement cost?", "From €160 excl. VAT (€192 incl. VAT) on weekdays from 8am to 2pm, €210 (€252 incl. VAT) in the afternoon and evening (2pm–10pm, and 8am–10pm on weekends and public holidays) and €230 (€276 incl. VAT) at night (10pm–8am). A complete lock starts at €250 (€300 incl. VAT). The final price depends on the brand and security level you choose: a detailed quote is given beforehand."),
             ("Should I change my lock after my keys are stolen?", "Yes, especially if documents showing your address were taken at the same time. Depending on your policy, your insurer may cover the replacement."),
             ("Tenant or landlord: who pays?", "Lost keys are usually the tenant's responsibility; replacing a worn-out lock is usually the landlord's. Your lease is the reference."),
         ],
@@ -164,7 +164,7 @@ SERVICES = [
         "nom": "Door armoring (reinforcement)",
         "court": "Door armoring",
         "icon": "i-shield",
-        "prix": "from €2,300",
+        "prix": "from €2,300 excl. VAT (€2,760 incl. VAT)",
         "prix_num": 2300,
         "phrase": "armoring a door",
         "resume": "Reinforce your existing door: steel plate, multi-point lock and anti-jemmy bars, without changing its look from the landing.",
@@ -178,7 +178,7 @@ SERVICES = [
              "We come to measure your door, check the frame and present several levels of protection. The quote is free and lists the equipment, the fitted price and the lead time."),
         ],
         "faq": [
-            ("How much does door armoring cost in Paris?", "From €2,300 incl. VAT, fitted, depending on the size, the number of locking points and the lock chosen. The exact price is on a free quote drawn up after a visit."),
+            ("How much does door armoring cost in Paris?", "From €2,300 excl. VAT (€2,760 incl. VAT), fitted, depending on the size, the number of locking points and the lock chosen. The exact price is on a free quote drawn up after a visit."),
             ("Do I need the building's approval?", "The outer face of the door overlooks the common areas. Armoring that keeps the door's appearance from the landing rarely raises objections, but check your building's co-ownership rules."),
             ("How long does fitting take?", "Usually one day: your door is closed and secure the same evening."),
         ],
@@ -189,7 +189,7 @@ SERVICES = [
         "nom": "Armored door installation",
         "court": "Armored door",
         "icon": "i-door",
-        "prix": "from €3,350",
+        "prix": "from €3,350 excl. VAT (€4,020 incl. VAT)",
         "prix_num": 3350,
         "phrase": "an armored door installation",
         "resume": "A2P BP1, BP2 or BP3 certified armored door set: door, frame and multi-point lock designed together and made to measure.",
@@ -203,7 +203,7 @@ SERVICES = [
              "Visit and measurements, detailed quote, made-to-measure order, then fitting, usually in one day, including removal of the old door. The manufacturing lead time is shown on the quote; if needed, we secure your current door in the meantime."),
         ],
         "faq": [
-            ("What budget for an armored door?", "From €3,350 incl. VAT, fitted. The price depends on the certification level, the size and the finish: a free quote is given after a visit."),
+            ("What budget for an armored door?", "From €3,350 excl. VAT (€4,020 incl. VAT), fitted. The price depends on the certification level, the size and the finish: a free quote is given after a visit."),
             ("Armoring or a new armored door: which one?", "If your door and frame are in good condition, armoring is often enough. If the frame is weak or damaged, a complete door set is safer. We advise you after seeing your door."),
             ("Is fitting messy?", "No: the old frame is removed cleanly, the new door set is adjusted and the finishes are restored. We protect the landing and your apartment during the work."),
         ],
@@ -214,7 +214,7 @@ SERVICES = [
         "nom": "Armored cellar door",
         "court": "Cellar door",
         "icon": "i-lock",
-        "prix": "from €1,550",
+        "prix": "from €1,550 excl. VAT (€1,860 incl. VAT)",
         "prix_num": 1550,
         "phrase": "an armored cellar door",
         "resume": "Cellar broken into or poorly protected: steel cellar door set with a security lock, made to fit your opening.",
@@ -228,7 +228,7 @@ SERVICES = [
              "As cellars are located in the common areas, it is advisable to inform the building manager before replacing the door. We can provide a technical description."),
         ],
         "faq": [
-            ("How much does an armored cellar door cost?", "From €1,550 incl. VAT, fitted, depending on the size and the lock. Free quote after a visit."),
+            ("How much does an armored cellar door cost?", "From €1,550 excl. VAT (€1,860 incl. VAT), fitted, depending on the size and the lock. Free quote after a visit."),
             ("Can you just change the cellar lock?", "Yes. If the door is sound, a new lock or an added security bolt may be enough: we will tell you on site."),
             ("My cellar was broken into last night", "Call us: we secure access quickly, on quotation, and give you an invoice for your insurer."),
         ],
@@ -239,7 +239,7 @@ SERVICES = [
         "nom": "Mailbox lock replacement",
         "court": "Mailbox lock",
         "icon": "i-mail",
-        "prix": "from €110",
+        "prix": "from €110 excl. VAT (€132 incl. VAT)",
         "prix_num": 110,
         "phrase": "a mailbox lock replacement",
         "resume": "Lost key, broken lock or moving in: we replace the lock on your mailbox and supply new keys.",
@@ -253,7 +253,7 @@ SERVICES = [
              "If you lost your whole key ring, think about your front-door cylinder and your cellar too: we can handle everything in a single visit."),
         ],
         "faq": [
-            ("How much does a mailbox lock replacement cost?", "€110 incl. VAT for a standard model. Special models come with a free quote."),
+            ("How much does a mailbox lock replacement cost?", "€110 excl. VAT (€132 incl. VAT) for a standard model. Special models come with a free quote."),
             ("Tenant or landlord: who pays?", "A lost key is usually the tenant's responsibility, wear and tear the landlord's. Your lease is the reference."),
             ("Do you work on badge or code mailboxes?", "Depending on the model, yes. Send us a photo on WhatsApp so we can check."),
         ],
@@ -264,12 +264,12 @@ SERVICES = [
 # 24/7 emergencies: (situation, linked service, displayed price, what to do meanwhile)
 # ---------------------------------------------------------------------------
 URGENCES = [
-    ("Door slammed shut, keys inside", "door-opening", ("€110", "€160", "€220"), "Don't use a credit card or screwdriver: you would damage the strike plate."),
-    ("Door locked, keys lost", "door-opening", ("from €180", "from €250", "from €280"), "Ask the caretaker or a neighbor whether they keep a spare."),
-    ("Jammed lock, key won't turn", "jammed-lock", ("€180", "€250", "€280"), "Don't force it: you could snap the key inside the cylinder."),
+    ("Door slammed shut, keys inside", "door-opening", ("€110", "€150", "€160", "€220"), "Don't use a credit card or screwdriver: you would damage the strike plate."),
+    ("Door locked, keys lost", "door-opening", ("from €180", "from €250", "from €250", "from €280"), "Ask the caretaker or a neighbor whether they keep a spare."),
+    ("Jammed lock, key won't turn", "jammed-lock", ("€180", "€250", "€250", "€280"), "Don't force it: you could snap the key inside the cylinder."),
     ("Key broken in the lock", "broken-key", "quote", "Don't push the piece in further and never use glue."),
     ("Burglary, door forced open", "break-in-repair", "quote", "Call the police (17) and don't touch anything before they come."),
-    ("Keys stolen: change the cylinder", "lock-replacement", ("from €160", "from €210", "from €230"), "If your ID was stolen too, have the cylinder changed today."),
+    ("Keys stolen: change the cylinder", "lock-replacement", ("from €160", "from €210", "from €210", "from €230"), "If your ID was stolen too, have the cylinder changed today."),
     ("Smart lock not responding", "smart-lock", "quote", "Look for your mechanical backup key before calling."),
     ("Cellar broken into", "cellar-door", "quote", "Tell the building manager: other cellars may have been hit too."),
 ]
@@ -342,19 +342,19 @@ ARRONDISSEMENTS = {
 }
 
 # ---------------------------------------------------------------------------
-# Price list (incl. VAT): service, day (weekdays 8am–6pm), evening (weekdays 6pm–10pm; weekends and public holidays 8am–10pm), night 10pm–8am
+# Price list (excl. VAT): service, day (weekdays 8am–2pm), afternoon (weekdays 2pm–6pm), evening (weekdays 6pm–10pm; weekends and public holidays 8am–10pm), night 10pm–8am
 # None = quote only for that time slot. "From …" = starting price.
 # ---------------------------------------------------------------------------
 TARIFS = [
-    ("Slammed door opening", "€110", "€160", "€220"),
-    ("Locked door opening", "From €180", "From €250", "From €280"),
-    ("Jammed lock, key won't turn", "€180", "€250", "€280"),
-    ("Cylinder replacement", "From €160", "From €210", "From €230"),
-    ("Lock replacement", "From €250", None, None),
-    ("Door armoring", "From €2,300", None, None),
-    ("Complete armored door set", "From €3,350", None, None),
-    ("Cellar door set", "From €1,550", None, None),
-    ("Mailbox lock (standard model)", "€110", None, None),
+    ("Slammed door opening", "€110", "€150", "€160", "€220"),
+    ("Locked door opening", "From €180", "From €250", "From €250", "From €280"),
+    ("Jammed lock, key won't turn", "€180", "€250", "€250", "€280"),
+    ("Cylinder replacement", "From €160", "From €210", "From €210", "From €230"),
+    ("Lock replacement", "From €250", None, None, None),
+    ("Door armoring", "From €2,300", None, None, None),
+    ("Complete armored door set", "From €3,350", None, None, None),
+    ("Cellar door set", "From €1,550", None, None, None),
+    ("Mailbox lock (standard model)", "€110", None, None, None),
 ]
 
 # Insurers (name, logo file in assets/img/assureurs/ or None) – mentioned for information only, no partnership
@@ -497,9 +497,9 @@ COMPARATIF = [
 # Trust charter (/our-commitments/ page)
 CHARTE = [
     ("i-euro", "1. The price is given before we travel",
-     "On the phone, we ask you a few simple questions: is the door slammed shut or locked? Armored or not? What type of lock? From your answers, we give you a price including VAT, depending on the time of day. That price matches our published price list. If you prefer, send a photo of your door on WhatsApp for an even more accurate estimate."),
+     "On the phone, we ask you a few simple questions: is the door slammed shut or locked? Armored or not? What type of lock? From your answers, we give you a price excluding VAT, with the amount including VAT (20% VAT), depending on the time of day. That price matches our published price list. If you prefer, send a photo of your door on WhatsApp for an even more accurate estimate."),
     ("i-file", "2. A written, signed quote before any work",
-     "On site, the locksmith assesses the situation and gives you a detailed quote: what will be done, any parts, the price including VAT. You read it, ask your questions, and sign. Not before. It is a legal requirement in France (decree of 24 January 2017) that we apply to every job, without exception, including at night."),
+     "On site, the locksmith assesses the situation and gives you a detailed quote: what will be done, any parts, the price excluding and including VAT. You read it, ask your questions, and sign. Not before. It is a legal requirement in France (decree of 24 January 2017) that we apply to every job, without exception, including at night."),
     ("i-door", "3. No unnecessary damage, no unnecessary replacement",
      "A slammed door can almost always be opened without damage. We always start with non-destructive techniques (shims, picking, cylinder bypass). If drilling or replacement becomes necessary, the locksmith explains why, shows you the faulty part and tells you the price before doing it. You remain free to refuse."),
     ("i-shield", "4. Quality equipment suited to your door",
@@ -521,7 +521,7 @@ INCLUS = [
     "On-site diagnosis and explanations",
     "A written quote, free and with no obligation",
     "A detailed invoice for your insurer",
-    "VAT: our prices are always shown including VAT",
+    "VAT: our prices are shown excluding VAT, with the amount including VAT (20% VAT) next to each price",
 ]
 
 # ---------------------------------------------------------------------------

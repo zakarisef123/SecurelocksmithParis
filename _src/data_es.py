@@ -16,7 +16,7 @@ SERVICES = [
         "nom": "Apertura de puertas",
         "court": "Apertura de puerta",
         "icon": "i-door",
-        "prix": "desde 110 € IVA incl.",
+        "prix": "desde 110 € sin IVA (132 € IVA incl.)",
         "prix_num": 110,
         "phrase": "una apertura de puerta",
         "resume": "Puerta cerrada de golpe, llaves olvidadas dentro: apertura cuidadosa, sin daños ni cambio de cerradura en la mayoría de los casos.",
@@ -30,7 +30,7 @@ SERVICES = [
              "Piense en el conserje del edificio, en un vecino de confianza o en su agencia: quizá alguien tenga una copia. Evite la tarjeta bancaria y el destornillador: dañan la junta, el cerradero o el canto de la puerta, y la apertura se alarga. Si hay un niño dentro o algo en el fuego, díganoslo por teléfono: la intervención se atiende con prioridad."),
         ],
         "faq": [
-            ("¿Cuánto cuesta abrir una puerta cerrada de golpe en París?", "110 € IVA incl. entre semana de día (8:00–18:00), 160 € por la tarde (18:00–22:00, y de 8:00 a 22:00 los fines de semana y festivos) y 220 € por la noche (22:00–8:00). Para una puerta cerrada con llave, cuente desde 180 € de día. El precio se anuncia por teléfono y después se confirma con un presupuesto escrito antes de la intervención."),
+            ("¿Cuánto cuesta abrir una puerta cerrada de golpe en París?", "110 € sin IVA (132 € IVA incl.) entre semana de 8:00 a 14:00, 150 € (180 € IVA incl.) de 14:00 a 18:00, 160 € (192 € IVA incl.) por la tarde-noche (18:00–22:00, y de 8:00 a 22:00 los fines de semana y festivos) y 220 € (264 € IVA incl.) por la noche (22:00–8:00). Para una puerta cerrada con llave, cuente desde 180 € (216 € IVA incl.) entre semana antes de las 14:00. El precio se anuncia por teléfono y después se confirma con un presupuesto escrito antes de la intervención."),
             ("¿Se dañará mi cerradura?", "En la inmensa mayoría de los casos, no: una puerta cerrada de golpe se abre sin dejar marcas. Si hiciera falta taladrar, el cerrajero le explicaría por qué y le daría el precio antes, y usted sería libre de negarse."),
             ("¿Cuánto se tarda en abrir?", "A menudo menos de diez minutos para una puerta cerrada de golpe. Una puerta blindada o cerrada con llave puede llevar más tiempo."),
         ],
@@ -41,7 +41,7 @@ SERVICES = [
         "nom": "Desbloqueo de cerraduras",
         "court": "Cerradura bloqueada",
         "icon": "i-lock",
-        "prix": "desde 180 € IVA incl.",
+        "prix": "desde 180 € sin IVA (216 € IVA incl.)",
         "prix_num": 180,
         "phrase": "un desbloqueo de cerradura",
         "resume": "Llave que no gira, bombín agarrotado, pestillo atascado: diagnóstico en el sitio y reparación en lugar de sustitución.",
@@ -91,7 +91,7 @@ SERVICES = [
         "nom": "Cambio de cerraduras y bombines",
         "court": "Cambio de cerradura",
         "icon": "i-cyl",
-        "prix": "desde 160 € IVA incl.",
+        "prix": "desde 160 € sin IVA (192 € IVA incl.)",
         "prix_num": 160,
         "phrase": "un cambio de cerradura",
         "resume": "Llaves perdidas o robadas, mudanza, cerradura gastada: bombín nuevo o cerradura multipunto A2P instalados el mismo día.",
@@ -105,7 +105,7 @@ SERVICES = [
              "El cerrajero le presenta varias gamas, de la estándar a la alta seguridad certificada, con un precio todo incluido (pieza e instalación). Usted elige, él instala y después le entrega la factura, las llaves nuevas y la tarjeta de propiedad."),
         ],
         "faq": [
-            ("¿Cuánto cuesta cambiar un bombín?", "Desde 160 € IVA incl. entre semana de día (8:00–18:00), 210 € por la tarde (18:00–22:00, y de 8:00 a 22:00 los fines de semana y festivos) y 230 € por la noche (22:00–8:00). Una cerradura completa empieza en 250 €. El precio final depende de la marca y del nivel de seguridad elegidos: se le entrega un presupuesto detallado antes."),
+            ("¿Cuánto cuesta cambiar un bombín?", "Desde 160 € sin IVA (192 € IVA incl.) entre semana de 8:00 a 14:00, 210 € (252 € IVA incl.) por la tarde y la tarde-noche (14:00–22:00, y de 8:00 a 22:00 los fines de semana y festivos) y 230 € (276 € IVA incl.) por la noche (22:00–8:00). Una cerradura completa empieza en 250 € (300 € IVA incl.). El precio final depende de la marca y del nivel de seguridad elegidos: se le entrega un presupuesto detallado antes."),
             ("¿Debo cambiar la cerradura si me roban las llaves?", "Sí, sobre todo si a la vez han desaparecido documentos con su dirección. Según su póliza, el seguro puede cubrir la sustitución."),
             ("Inquilino o propietario: ¿quién paga?", "La pérdida de las llaves suele correr a cargo del inquilino, y la sustitución de una cerradura vieja más bien a cargo del propietario. Lo que cuenta es su contrato de alquiler."),
         ],
@@ -166,7 +166,7 @@ SERVICES = [
         "nom": "Blindaje de puertas",
         "court": "Blindaje de puerta",
         "icon": "i-shield",
-        "prix": "desde 2300 € IVA incl.",
+        "prix": "desde 2300 € sin IVA (2760 € IVA incl.)",
         "prix_num": 2300,
         "phrase": "el blindaje de una puerta",
         "resume": "Refuerce su puerta actual: chapa de acero, cerradura multipunto y angulares antipalanca, sin cambiar su aspecto desde el rellano.",
@@ -180,7 +180,7 @@ SERVICES = [
              "Vamos a medir su puerta, revisar el marco y presentarle varios niveles de protección. El presupuesto es gratuito y especifica el material, el precio instalado y el plazo."),
         ],
         "faq": [
-            ("¿Cuánto cuesta blindar una puerta en París?", "Desde 2300 € IVA incl. instalado, según las dimensiones, el número de puntos de cierre y la cerradura elegida. El precio exacto figura en un presupuesto gratuito elaborado tras la visita."),
+            ("¿Cuánto cuesta blindar una puerta en París?", "Desde 2300 € sin IVA (2760 € IVA incl.) instalado, según las dimensiones, el número de puntos de cierre y la cerradura elegida. El precio exacto figura en un presupuesto gratuito elaborado tras la visita."),
             ("¿Hace falta el permiso de la comunidad de propietarios?", "La cara exterior de la puerta da a las zonas comunes. Un blindaje que conserva el aspecto desde el rellano rara vez plantea problemas, pero revise los estatutos de su comunidad."),
             ("¿Cuánto dura la instalación?", "Normalmente un día: su puerta queda cerrada y segura esa misma noche."),
         ],
@@ -191,7 +191,7 @@ SERVICES = [
         "nom": "Instalación de puertas blindadas",
         "court": "Puerta blindada",
         "icon": "i-door",
-        "prix": "desde 3350 € IVA incl.",
+        "prix": "desde 3350 € sin IVA (4020 € IVA incl.)",
         "prix_num": 3350,
         "phrase": "la instalación de una puerta blindada",
         "resume": "Bloque de puerta blindada certificado A2P BP1, BP2 o BP3: puerta, marco y cerradura multipunto diseñados juntos e instalados a medida.",
@@ -205,7 +205,7 @@ SERVICES = [
              "Visita y toma de medidas, presupuesto detallado, pedido a medida y después instalación, normalmente en un día, con retirada de la puerta antigua. El plazo de fabricación figura en el presupuesto; si hace falta, aseguramos su puerta actual mientras tanto."),
         ],
         "faq": [
-            ("¿Qué presupuesto hace falta para una puerta blindada?", "Desde 3350 € IVA incl. instalada. El precio depende del nivel de certificación, de las dimensiones y del acabado: se le entrega un presupuesto gratuito tras la visita."),
+            ("¿Qué presupuesto hace falta para una puerta blindada?", "Desde 3350 € sin IVA (4020 € IVA incl.) instalada. El precio depende del nivel de certificación, de las dimensiones y del acabado: se le entrega un presupuesto gratuito tras la visita."),
             ("Blindaje o bloque de puerta: ¿qué elegir?", "Si su puerta y su marco están en buen estado, el blindaje suele bastar. Si el marco es frágil o está dañado, el bloque de puerta es más seguro. Le aconsejamos después de ver su puerta."),
             ("¿La instalación provoca muchos daños?", "No: el marco antiguo se retira con cuidado, el bloque de puerta se ajusta y después se rematan los acabados. Protegemos el rellano y el piso durante la obra."),
         ],
@@ -216,7 +216,7 @@ SERVICES = [
         "nom": "Puerta de trastero blindada",
         "court": "Puerta de trastero",
         "icon": "i-lock",
-        "prix": "desde 1550 € IVA incl.",
+        "prix": "desde 1550 € sin IVA (1860 € IVA incl.)",
         "prix_num": 1550,
         "phrase": "una puerta de trastero blindada",
         "resume": "Trastero forzado o mal protegido: bloque de puerta de trastero de acero con cerradura de seguridad, fabricado a la medida de su hueco.",
@@ -230,7 +230,7 @@ SERVICES = [
              "Como los trasteros están en las zonas comunes, conviene informar al administrador de la finca antes de sustituir la puerta. Podemos facilitarle una descripción técnica."),
         ],
         "faq": [
-            ("¿Cuánto cuesta una puerta de trastero blindada?", "Desde 1550 € IVA incl. instalada, según las dimensiones y la cerradura. Presupuesto gratuito tras la visita."),
+            ("¿Cuánto cuesta una puerta de trastero blindada?", "Desde 1550 € sin IVA (1860 € IVA incl.) instalada, según las dimensiones y la cerradura. Presupuesto gratuito tras la visita."),
             ("¿Se puede cambiar solo la cerradura del trastero?", "Sí. Si la puerta está en buen estado, puede bastar con una cerradura nueva o con añadir un cerrojo de seguridad: se lo diremos en el sitio."),
             ("Esta noche han forzado mi trastero", "Llámenos: aseguramos el acceso rápidamente, con presupuesto, y le entregamos una factura para su seguro."),
         ],
@@ -241,7 +241,7 @@ SERVICES = [
         "nom": "Cerradura de buzón",
         "court": "Buzón",
         "icon": "i-mail",
-        "prix": "desde 110 € IVA incl.",
+        "prix": "desde 110 € sin IVA (132 € IVA incl.)",
         "prix_num": 110,
         "phrase": "el cambio de una cerradura de buzón",
         "resume": "Llave perdida, cerradura rota o mudanza: sustituimos la cerradura de su buzón, con llaves nuevas incluidas.",
@@ -255,7 +255,7 @@ SERVICES = [
              "Si ha perdido todo el llavero, piense también en el bombín de su puerta de entrada y en su trastero: podemos encargarnos de todo en la misma visita."),
         ],
         "faq": [
-            ("¿Cuánto cuesta cambiar la cerradura de un buzón?", "110 € IVA incl. para un modelo estándar. Los modelos específicos se hacen con presupuesto gratuito."),
+            ("¿Cuánto cuesta cambiar la cerradura de un buzón?", "110 € sin IVA (132 € IVA incl.) para un modelo estándar. Los modelos específicos se hacen con presupuesto gratuito."),
             ("Inquilino o propietario: ¿quién paga?", "La pérdida de la llave suele correr a cargo del inquilino, y el desgaste más bien a cargo del propietario. Lo que cuenta es su contrato de alquiler."),
             ("¿Trabajan con buzones de tarjeta o de código?", "Según el modelo, sí. Envíenos una foto por WhatsApp para comprobarlo."),
         ],
@@ -266,12 +266,12 @@ SERVICES = [
 # Urgencias 24/7: (situación, servicio asociado, precio mostrado por franja, consejo mientras espera)
 # ---------------------------------------------------------------------------
 URGENCES = [
-    ("Puerta cerrada de golpe, llaves dentro", "door-opening", ("110 €", "160 €", "220 €"), "No use ni tarjeta bancaria ni destornillador: dañaría el cerradero."),
-    ("Puerta cerrada con llave, llaves perdidas", "door-opening", ("desde 180 €", "desde 250 €", "desde 280 €"), "Pregunte al conserje o a un vecino si guardan una copia."),
-    ("Cerradura bloqueada, la llave no gira", "jammed-lock", ("180 €", "250 €", "280 €"), "No fuerce: podría romper la llave dentro del bombín."),
+    ("Puerta cerrada de golpe, llaves dentro", "door-opening", ("110 €", "150 €", "160 €", "220 €"), "No use ni tarjeta bancaria ni destornillador: dañaría el cerradero."),
+    ("Puerta cerrada con llave, llaves perdidas", "door-opening", ("desde 180 €", "desde 250 €", "desde 250 €", "desde 280 €"), "Pregunte al conserje o a un vecino si guardan una copia."),
+    ("Cerradura bloqueada, la llave no gira", "jammed-lock", ("180 €", "250 €", "250 €", "280 €"), "No fuerce: podría romper la llave dentro del bombín."),
     ("Llave rota en la cerradura", "broken-key", "quote", "No empuje el trozo más adentro y no use nunca pegamento."),
     ("Robo, puerta forzada", "break-in-repair", "quote", "Llame a la policía (17) y no toque nada antes de que llegue."),
-    ("Llaves robadas: cambiar el bombín", "lock-replacement", ("desde 160 €", "desde 210 €", "desde 230 €"), "Si le robaron también los documentos, cambie el bombín hoy mismo."),
+    ("Llaves robadas: cambiar el bombín", "lock-replacement", ("desde 160 €", "desde 210 €", "desde 210 €", "desde 230 €"), "Si le robaron también los documentos, cambie el bombín hoy mismo."),
     ("Cerradura inteligente averiada", "smart-lock", "quote", "Busque su llave mecánica de emergencia antes de llamar."),
     ("Trastero forzado", "cellar-door", "quote", "Avise al administrador de la finca: quizá hayan entrado en otros trasteros."),
 ]
@@ -344,19 +344,19 @@ ARRONDISSEMENTS = {
 }
 
 # ---------------------------------------------------------------------------
-# Tarifas (IVA incl.): servicio, día (entre semana 8:00–18:00), tarde (entre semana 18:00–22:00; fines de semana y festivos 8:00–22:00), noche 22:00–8:00
+# Tarifas (sin IVA): servicio, día (entre semana 8:00–14:00), tarde (entre semana 14:00–18:00), tarde-noche (entre semana 18:00–22:00; fines de semana y festivos 8:00–22:00), noche 22:00–8:00
 # None = con presupuesto para esa franja horaria. «Desde …» = precio de partida.
 # ---------------------------------------------------------------------------
 TARIFS = [
-    ("Apertura de puerta cerrada de golpe", "110 €", "160 €", "220 €"),
-    ("Apertura de puerta cerrada con llave", "Desde 180 €", "Desde 250 €", "Desde 280 €"),
-    ("Cerradura bloqueada, llave que no gira", "180 €", "250 €", "280 €"),
-    ("Cambio de bombín", "Desde 160 €", "Desde 210 €", "Desde 230 €"),
-    ("Sustitución de cerradura", "Desde 250 €", None, None),
-    ("Blindaje de puerta", "Desde 2300 €", None, None),
-    ("Bloque de puerta blindada completo", "Desde 3350 €", None, None),
-    ("Bloque de puerta de trastero", "Desde 1550 €", None, None),
-    ("Cerradura de buzón (modelo estándar)", "110 €", None, None),
+    ("Apertura de puerta cerrada de golpe", "110 €", "150 €", "160 €", "220 €"),
+    ("Apertura de puerta cerrada con llave", "Desde 180 €", "Desde 250 €", "Desde 250 €", "Desde 280 €"),
+    ("Cerradura bloqueada, llave que no gira", "180 €", "250 €", "250 €", "280 €"),
+    ("Cambio de bombín", "Desde 160 €", "Desde 210 €", "Desde 210 €", "Desde 230 €"),
+    ("Sustitución de cerradura", "Desde 250 €", None, None, None),
+    ("Blindaje de puerta", "Desde 2300 €", None, None, None),
+    ("Bloque de puerta blindada completo", "Desde 3350 €", None, None, None),
+    ("Bloque de puerta de trastero", "Desde 1550 €", None, None, None),
+    ("Cerradura de buzón (modelo estándar)", "110 €", None, None, None),
 ]
 
 # Marcas (nombre, archivo del logotipo en assets/img/marques/, categoría)
@@ -472,9 +472,9 @@ COMPARATIF = [
 
 CHARTE = [
     ("i-euro", "1. Se le anuncia el precio antes del desplazamiento",
-     "Por teléfono le hacemos unas preguntas sencillas: ¿la puerta está cerrada de golpe o con llave? ¿Es blindada o no? ¿Qué tipo de cerradura tiene? Según sus respuestas, le anunciamos un precio con IVA, en función de la hora de la intervención. Ese precio corresponde a nuestra lista de tarifas, publicada en esta web. Si lo prefiere, envíe una foto de su puerta por WhatsApp: la estimación será aún más precisa."),
+     "Por teléfono le hacemos unas preguntas sencillas: ¿la puerta está cerrada de golpe o con llave? ¿Es blindada o no? ¿Qué tipo de cerradura tiene? Según sus respuestas, le anunciamos un precio sin IVA, con su importe IVA incluido (IVA del 20 %), en función de la hora de la intervención. Ese precio corresponde a nuestra lista de tarifas, publicada en esta web. Si lo prefiere, envíe una foto de su puerta por WhatsApp: la estimación será aún más precisa."),
     ("i-file", "2. Un presupuesto escrito y firmado antes de cualquier trabajo",
-     "En el sitio, el cerrajero comprueba la situación y le entrega un presupuesto detallado: tipo de intervención, material si lo hay, precio con IVA. Usted lo lee, hace sus preguntas y firma. No antes. Es una obligación legal en Francia (orden del 24 de enero de 2017) que aplicamos en cada intervención, sin excepción, también de noche."),
+     "En el sitio, el cerrajero comprueba la situación y le entrega un presupuesto detallado: tipo de intervención, material si lo hay, precio sin IVA y con IVA. Usted lo lee, hace sus preguntas y firma. No antes. Es una obligación legal en Francia (orden del 24 de enero de 2017) que aplicamos en cada intervención, sin excepción, también de noche."),
     ("i-door", "3. Ningún daño innecesario, ninguna sustitución innecesaria",
      "Una puerta cerrada de golpe se abre casi siempre sin daños. Primero usamos técnicas de apertura fina (láminas, ganzúas, apertura del bombín sin romperlo). Si hace falta taladrar o sustituir una pieza, el cerrajero le explica por qué, le enseña la pieza causante y le indica el precio antes de hacerlo. Usted es libre de negarse."),
     ("i-shield", "4. Material de calidad, adaptado a su puerta",
@@ -495,7 +495,7 @@ INCLUS = [
     "El diagnóstico y las explicaciones en el sitio",
     "El presupuesto escrito, gratuito y sin compromiso",
     "La factura detallada para su seguro",
-    "El IVA: nuestros precios siempre se muestran con IVA incluido",
+    "El IVA: nuestros precios se muestran sin IVA, con el importe IVA incluido (IVA del 20 %) junto a cada precio",
 ]
 
 REALISATIONS = {}
@@ -519,9 +519,9 @@ WA_MSG = "Hola, necesito un cerrajero en París."
 NAV = [("Urgencias", "/emergency/"), ("Servicios", "/services/"), ("Precios", "/prices/"), ("Compromisos", "/our-commitments/"),
        ("Distritos", "/locksmith-paris/"), ("Contacto", "/contact/")]
 
-SLOTS = [("jour", "i-sun", "Día", "8:00 – 18:00"), ("soir", "i-sunset", "Tarde", "18:00 – 22:00"), ("nuit", "i-moon", "Noche", "22:00 – 8:00")]
-SLOTS_WE = {"jour": "solo entre semana", "soir": "8:00 – 22:00", "nuit": "22:00 – 8:00"}
-WEEKEND_NOTE = "<b>Fines de semana y festivos:</b> los sábados, domingos y festivos, la tarifa mínima aplicada es la de Tarde (18:00–22:00); si la intervención tiene lugar en la franja de Noche (22:00–8:00), se aplica la tarifa de Noche."
+SLOTS = [("jour", "i-sun", "Día", "8:00 – 14:00"), ("aprem", "i-sun-low", "Tarde", "14:00 – 18:00"), ("soir", "i-sunset", "Tarde-noche", "18:00 – 22:00"), ("nuit", "i-moon", "Noche", "22:00 – 8:00")]
+SLOTS_WE = {"jour": "solo entre semana", "aprem": "solo entre semana", "soir": "8:00 – 22:00", "nuit": "22:00 – 8:00"}
+WEEKEND_NOTE = "<b>Fines de semana y festivos:</b> los sábados, domingos y festivos, la tarifa mínima aplicada es la de Tarde-noche (18:00–22:00); si la intervención tiene lugar en la franja de Noche (22:00–8:00), se aplica la tarifa de Noche."
 
 PARIS_BG = {
     "tour-eiffel": "La torre Eiffel al atardecer", "toits-de-paris": "Los tejados de París",
@@ -531,7 +531,7 @@ PARIS_BG = {
 }
 
 HOME_FAQ = [
-    ("¿Cuánto cuesta abrir una puerta en París?", "Una puerta cerrada de golpe se abre por 110 € IVA incl. entre semana de día (8:00–18:00), 160 € por la tarde y los fines de semana, y 220 € por la noche. El precio se anuncia por teléfono y después se confirma con un presupuesto escrito antes de cualquier trabajo."),
+    ("¿Cuánto cuesta abrir una puerta en París?", "Una puerta cerrada de golpe se abre por 110 € sin IVA (132 € IVA incl.) entre semana de 8:00 a 14:00, 150 € (180 € IVA incl.) de 14:00 a 18:00, 160 € (192 € IVA incl.) por la tarde-noche y los fines de semana, y 220 € (264 € IVA incl.) por la noche. El precio se anuncia por teléfono y después se confirma con un presupuesto escrito antes de cualquier trabajo."),
     ("¿Trabajan en todo París?", "Sí, en los 20 distritos, del 1 al 20, 24/7, festivos incluidos. Nuestros cerrajeros están repartidos por la ciudad para llegar rápido a su casa."),
     ("¿Cuánto tardan en llegar?", "Unos 30 minutos de media dentro de París. El tiempo exacto depende del tráfico y se le anuncia por teléfono antes de que salga el cerrajero."),
     ("¿El presupuesto es gratuito?", "Sí, gratuito y sin compromiso. No se hace nada sin su firma, y usted es libre de negarse."),
@@ -552,24 +552,24 @@ ARR_INTROS = [
 URG_FAQ = [
     ("¿De verdad vienen de noche y en domingo?", "Sí, 24/7, festivos incluidos. La tarifa de noche (22:00–8:00) se le anuncia por teléfono antes de que salga el cerrajero."),
     ("¿Cuánto tardan en llegar?", "Unos 30 minutos de media dentro de París. El tiempo exacto depende del tráfico y se le anuncia por teléfono."),
-    ("¿Cuánto cuesta una apertura de puerta urgente?", "110 € IVA incl. entre semana de día, 160 € por la tarde y los fines de semana, 220 € por la noche para una puerta cerrada de golpe. Una puerta cerrada con llave empieza en 180 € de día."),
+    ("¿Cuánto cuesta una apertura de puerta urgente?", "110 € sin IVA (132 € IVA incl.) entre semana de 8:00 a 14:00, 150 € (180 € IVA incl.) de 14:00 a 18:00, 160 € (192 € IVA incl.) por la tarde-noche y los fines de semana, 220 € (264 € IVA incl.) por la noche para una puerta cerrada de golpe. Una puerta cerrada con llave empieza en 180 € (216 € IVA incl.) entre semana antes de las 14:00."),
     ("¿Qué debo tener preparado cuando llegue el cerrajero?", "Si es posible, un documento de identidad o un justificante de domicilio: el cerrajero debe asegurarse de que usted es el ocupante. Si sus documentos están dentro, un vecino, el conserje o su anfitrión pueden responder por usted."),
     ("¿Puedo rechazar el presupuesto en el sitio?", "Sí. El presupuesto es gratuito y sin compromiso: si lo rechaza, no se hace nada."),
 ]
 
 # Guía de urgencia: situación -> precio por franja horaria (None = con presupuesto), servicio asociado, consejo
 GUIDE = [
-    ("slammed", "Puerta cerrada de golpe, llaves dentro", "door-opening", (110, 160, 220), False,
+    ("slammed", "Puerta cerrada de golpe, llaves dentro", "door-opening", (110, 150, 160, 220), False,
      "No intente abrir el resbalón con una tarjeta o un destornillador: dañaría el cerradero. La mayoría de las puertas cerradas de golpe se abren en pocos minutos, sin daños."),
-    ("locked", "Puerta cerrada con llave, llaves perdidas", "door-opening", (180, 250, 280), True,
+    ("locked", "Puerta cerrada con llave, llaves perdidas", "door-opening", (180, 250, 250, 280), True,
      "Pregunte al conserje o a un vecino si guardan una copia. La apertura sin daños sigue siendo posible en muchos casos."),
-    ("jammed", "Cerradura bloqueada, la llave no gira", "jammed-lock", (180, 250, 280), False,
+    ("jammed", "Cerradura bloqueada, la llave no gira", "jammed-lock", (180, 250, 250, 280), False,
      "Deje de forzar la llave: podría romperla dentro del bombín. No eche aceite en la cerradura."),
     ("broken", "Llave rota en la cerradura", "broken-key", None, False,
      "No empuje el trozo más adentro y no use nunca pegamento. Si sobresale, tire de él en línea recta con unos alicates finos."),
     ("burglary", "Robo, puerta forzada", "break-in-repair", None, False,
      "No entre si alguien puede seguir dentro: llame a la policía (17). No toque nada antes de que llegue."),
-    ("stolen", "Llaves robadas, cambiar el bombín", "lock-replacement", (160, 210, 230), True,
+    ("stolen", "Llaves robadas, cambiar el bombín", "lock-replacement", (160, 210, 210, 230), True,
      "Si le robaron el documento de identidad o algo con su dirección junto con las llaves, cambie el bombín hoy mismo."),
     ("smart", "Cerradura inteligente averiada", "smart-lock", None, False,
      "Busque su llave mecánica de emergencia y compruebe si la aplicación indica batería baja."),
@@ -652,7 +652,7 @@ SVC_LOCAL = {
     },
     "mailbox-lock": {
         "intros": [
-            "¿Ha perdido la llave del buzón {a}? Sustituimos la cerradura por un modelo compatible con llaves nuevas, por 110 € IVA incl. en un modelo estándar.",
+            "¿Ha perdido la llave del buzón {a}? Sustituimos la cerradura por un modelo compatible con llaves nuevas, por 110 € sin IVA (132 € IVA incl.) en un modelo estándar.",
             "¿Acaba de mudarse {a} y no sabe quién tiene la llave del buzón? Cambiar la cerradura lleva poco tiempo y protege su correo.",
             "Cerradura de buzón forzada o bloqueada {a}: la abrimos sin dañar la portezuela e instalamos una cerradura nueva.",
         ],

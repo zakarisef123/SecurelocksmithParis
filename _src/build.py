@@ -165,6 +165,7 @@ ICONS = {
     "i-star": '<symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z"/></symbol>',
     "i-arrow": f'<symbol id="i-arrow" viewBox="0 0 24 24" {_S} stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>',
     "i-sun": f'<symbol id="i-sun" viewBox="0 0 24 24" {_S}><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>',
+    "i-sun-low": f'<symbol id="i-sun-low" viewBox="0 0 24 24" {_S}><circle cx="12" cy="13" r="4"/><path d="M12 4.5v2M5.3 7.3l1.4 1.4M18.7 7.3l-1.4 1.4M3.5 13h2M18.5 13h2M3.5 19.5h17"/></symbol>',
     "i-sunset": f'<symbol id="i-sunset" viewBox="0 0 24 24" {_S}><path d="M7 16a5 5 0 0 1 10 0"/><path d="M2.5 19.5h19M12 3.5v5M8.5 6.5 12 3l3.5 3.5M4.5 12.5l1.4 1M19.5 12.5l-1.4 1"/></symbol>',
     "i-moon": f'<symbol id="i-moon" viewBox="0 0 24 24" {_S}><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>',
     "i-file": f'<symbol id="i-file" viewBox="0 0 24 24" {_S}><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>',
@@ -282,13 +283,41 @@ def combo_url(s, z):
     return f"/{z['slug']}/{s['slug']}/"
 
 
+# Les prix sont affichés hors taxes (HT), avec le montant TTC (TVA 20 %) à côté, comme l'exige la loi pour les particuliers.
+TVA = 0.20
+
+
+def ttc(n):
+    return round(n * (1 + TVA))
+
+
+def ht(n):
+    """110 -> « €110 excl. VAT » / « 110 € HT » / « 110 € sin IVA »."""
+    return eur(n) + t(" excl. VAT", f"{NBSP}HT", f"{NBSP}sin IVA")
+
+
+def ttc_txt(n):
+    """110 -> « €132 incl. VAT » / « 132 € TTC » / « 132 € IVA incl. » (montant TVA comprise)."""
+    return eur(ttc(n)) + t(" incl. VAT", f"{NBSP}TTC", f"{NBSP}IVA incl.")
+
+
+def amount(v):
+    """Montant d'une case de la grille (« €110 », « From €2,300 », « 2 300 € ») -> 110 / 2300."""
+    return int(re.sub(r"\D", "", v))
+
+
 def prix_txt(s, strong=False):
     if not s["prix_num"]:
         q = t("free quote", "sur devis gratuit", "presupuesto gratuito")
         return f"<strong>{q}</strong>" if strong else q
-    p = eur(s["prix_num"]) + t(" incl. VAT", f"{NBSP}TTC", f"{NBSP}IVA incl.")
+    n = s["prix_num"]
     frm = t("from", "dès", "desde")
-    return f"{frm} <strong>{p}</strong>" if strong else f"{frm} {p}"
+    return f"{frm} <strong>{ht(n)}</strong> ({ttc_txt(n)})" if strong else f"{frm} {ht(n)} ({ttc_txt(n)})"
+
+
+def prix_court(s):
+    """Prix pour les titres de page (court) : « from €110 excl. VAT »."""
+    return f'{t("from", "dès", "desde")} {ht(s["prix_num"])}' if s["prix_num"] else t("free quote", "devis gratuit", "presupuesto gratuito")
 
 
 # ---------------------------------------------------------------------------
@@ -377,7 +406,7 @@ def ld_business(full=False):
         d["areaServed"] += [{"@type": "AdministrativeArea", "name": z["nom"]} for z in ARR]
         d["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": t("Locksmith services in Paris", "Services de serrurerie à Paris", "Servicios de cerrajería en París"), "itemListElement": [
             {"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["nom"], "url": URL + svc_url(s)},
-             **({"priceSpecification": {"@type": "PriceSpecification", "minPrice": s["prix_num"], "priceCurrency": "EUR"}} if s["prix_num"] else {})}
+             **({"priceSpecification": {"@type": "PriceSpecification", "minPrice": s["prix_num"], "priceCurrency": "EUR", "valueAddedTaxIncluded": False}} if s["prix_num"] else {})}
             for s in SERVICES]}
     return d
 
@@ -469,9 +498,9 @@ def side_box(titre=None, texte=None, quote=None):
 </aside>'''
 
 
-SLOTS = [("jour", "i-sun", "Day", "8am – 6pm"), ("soir", "i-sunset", "Evening", "6pm – 10pm"), ("nuit", "i-moon", "Night", "10pm – 8am")]
+SLOTS = [("jour", "i-sun", "Day", "8am – 2pm"), ("aprem", "i-sun-low", "Afternoon", "2pm – 6pm"), ("soir", "i-sunset", "Evening", "6pm – 10pm"), ("nuit", "i-moon", "Night", "10pm – 8am")]
 # Le week-end et les jours fériés, pas de tarif de jour : tarif du soir de 8h à 22h (le script adapte les horaires affichés)
-SLOTS_WE = {"jour": "weekdays only", "soir": "8am – 10pm", "nuit": "10pm – 8am"}
+SLOTS_WE = {"jour": "weekdays only", "aprem": "weekdays only", "soir": "8am – 10pm", "nuit": "10pm – 8am"}
 WEEKEND_NOTE = "<b>Weekends and public holidays:</b> on Saturdays, Sundays and public holidays, the minimum rate applied is the Evening (6pm–10pm) rate; if the call-out takes place during the Night slot (10pm–8am), the Night rate applies."
 
 
@@ -481,8 +510,9 @@ def tarif_table():
 
     def prix_html(v):
         pre = next((p for p in ("From ", "À partir de ", "Desde ") if v.startswith(p)), "")
-        m = v[len(pre):]
-        return f'<span class="pv-from">{t("from", "dès", "desde") if pre else ""}</span><b class="pv-num">{E(m)}</b>'
+        n = amount(v)
+        return (f'<span class="pv-from">{t("from", "dès", "desde") if pre else ""}</span>'
+                f'<span class="pv-amt"><b class="pv-num">{eur(n)}{t(NBSP + "ex. VAT", NBSP + "HT", NBSP + "sin IVA")}</b><small class="pv-ttc">{ttc_txt(n)}</small></span>')
     tabs = "".join(f'<button type="button" role="tab" data-slot="{k}" aria-selected="{"true" if k == "jour" else "false"}">{ico(i)}<span><b>{l}</b><small data-h="{h}" data-h-we="{SLOTS_WE[k]}">{h}</small></span></button>'
                    for k, i, l, h in SLOTS)
     rows = "".join(f'<li><span class="pl-name">{E(p)}</span><span class="pl-price">'
@@ -491,7 +521,7 @@ def tarif_table():
     trv = "".join(f'<li><span class="pl-name">{E(p)}</span><span class="pl-price"><span class="pv">{prix_html(j)}</span></span></li>' for p, j, *_ in trav)
     return f'''<div class="tarifs">
   <div class="tarif-card main" data-tarifs>
-    <div class="tc-head"><div><span class="eyebrow light">{t("24/7 emergency call-outs", "Dépannage d'urgence 24h/24", "Asistencia urgente 24/7")}</span><h3>{t("Prices depend on the time of day", "Les prix dépendent de l'heure", "Los precios dependen de la hora")}</h3></div><span class="tc-ttc">{t("Incl. VAT", "TTC", "IVA incl.")}</span></div>
+    <div class="tc-head"><div><span class="eyebrow light">{t("24/7 emergency call-outs", "Dépannage d'urgence 24h/24", "Asistencia urgente 24/7")}</span><h3>{t("Prices depend on the time of day", "Les prix dépendent de l'heure", "Los precios dependen de la hora")}</h3></div><span class="tc-ttc">{t("Excl. VAT", "HT", "Sin IVA")}</span></div>
     <div class="slot-tabs" role="tablist" aria-label="{t("Time of call-out", "Heure d'intervention", "Hora de la intervención")}">{tabs}</div>
     <p class="slot-now" hidden></p>
     <ul class="price-list">{rows}</ul>
@@ -503,7 +533,7 @@ def tarif_table():
     <p class="tarif-foot">{t("Daytime starting prices. Free detailed quote after a visit.", "Prix de départ en journée. Devis détaillé gratuit après visite.", "Precios de partida en horario de día. Presupuesto detallado gratuito tras la visita.")}</p>
   </div>
 </div>
-<p class="tarif-note">{ico("i-file")}<span>{t("Prices include VAT and labor. The exact price depends on your door and lock: it is given on the phone, then confirmed by a written, signed quote before any work, as required by French regulations (decree of 24 January 2017).", "Prix TTC, main-d'œuvre comprise. Le prix exact dépend de votre porte et de votre serrure : il vous est annoncé au téléphone, puis confirmé par un devis écrit et signé avant toute intervention, comme l'exige la réglementation (arrêté du 24 janvier 2017).", "Precios con IVA y mano de obra incluidos. El precio exacto depende de su puerta y de su cerradura: se le anuncia por teléfono y después se confirma con un presupuesto escrito y firmado antes de cualquier trabajo, como exige la normativa francesa (orden del 24 de enero de 2017).")}</span></p>'''
+<p class="tarif-note">{ico("i-file")}<span>{t("Prices are shown excluding VAT, labor included; 20% VAT is added and the amount including VAT is shown under each price. The exact price depends on your door and lock: it is given on the phone, then confirmed by a written, signed quote before any work, as required by French regulations (decree of 24 January 2017).", "Prix HT, main-d'œuvre comprise ; la TVA de 20 % s'ajoute et le montant TTC figure sous chaque prix. Le prix exact dépend de votre porte et de votre serrure : il vous est annoncé au téléphone, puis confirmé par un devis écrit et signé avant toute intervention, comme l'exige la réglementation (arrêté du 24 janvier 2017).", "Precios sin IVA, mano de obra incluida; se añade el IVA del 20 % y el importe con IVA figura bajo cada precio. El precio exacto depende de su puerta y de su cerradura: se le anuncia por teléfono y después se confirma con un presupuesto escrito y firmado antes de cualquier trabajo, como exige la normativa francesa (orden del 24 de enero de 2017).")}</span></p>'''
 
 
 def logo_tile(nom, slug, folder):
@@ -1019,7 +1049,7 @@ def hero_card(prix=None, label=None):
 # Home
 # ---------------------------------------------------------------------------
 HOME_FAQ = [
-    ("How much does it cost to open a door in Paris?", "A slammed door is opened for €110 incl. VAT on weekdays (8am–6pm), €160 in the evening and on weekends and €220 at night. The price is given on the phone, then confirmed in a written quote before any work."),
+    ("How much does it cost to open a door in Paris?", "A slammed door is opened for €110 excl. VAT (€132 incl. VAT) on weekdays from 8am to 2pm, €150 (€180 incl. VAT) from 2pm to 6pm, €160 (€192 incl. VAT) in the evening and on weekends and €220 (€264 incl. VAT) at night. The price is given on the phone, then confirmed in a written quote before any work."),
     ("Do you cover the whole of Paris?", "Yes, all 20 arrondissements, from the 1st to the 20th, 24/7, public holidays included. Our locksmiths are spread across the city so they can get to you quickly."),
     ("How quickly can you get here?", "About 30 minutes on average within Paris. The exact time depends on traffic and is given on the phone before the locksmith sets off."),
     ("Is the quote free?", "Yes, free and with no obligation. Nothing is done without your signature, and you remain free to say no."),
@@ -1043,15 +1073,18 @@ def svc_rows(lst, tag="h3", link=svc_url):
         t = thumb(s["slug"])
         return f'<span class="svc-thumb">{t}<span class="svc-ic">{ico(s["icon"])}</span></span>' if t else f'<span class="svc-ic">{ico(s["icon"])}</span>'
     return '<div class="svc-rows">' + "".join(f'''<div class="svc-row">{lead(s)}
-  <div><{tag}><a class="svc-link" href="{link(s)}">{E(s["nom"])}</a></{tag}><p>{E(s["resume"])}</p></div><span class="svc-prix">{E(s["prix"])}{ico("i-chev", "ic go")}</span>{btn_wa_svc(s)}</div>''' for s in lst) + "</div>"
+  <div><{tag}><a class="svc-link" href="{link(s)}">{E(s["nom"])}</a></{tag}><p>{E(s["resume"])}</p></div><span class="svc-prix">{(f'<span>{t("from", "dès", "desde")} {ht(s["prix_num"])}<small>{ttc_txt(s["prix_num"])}</small></span>') if s["prix_num"] else E(s["prix"])}{ico("i-chev", "ic go")}</span>{btn_wa_svc(s)}</div>''' for s in lst) + "</div>"
 
 
 def urg_prix(prix):
     # Prix des cartes d'urgence : un prix par tranche horaire, le script affiche celui de l'heure actuelle à Paris
     if prix == "quote":
         return t('<small>price</small>free quote', '<small>prix</small>sur devis gratuit', '<small>precio</small>presupuesto gratuito')
-    noms = t({"jour": "daytime", "soir": "evening", "nuit": "night"}, {"jour": "journée", "soir": "soirée", "nuit": "nuit"}, {"jour": "día", "soir": "tarde", "nuit": "noche"})
-    return "".join(f'<span class="up" data-slot="{k}"{"" if k == "jour" else " hidden"}><small>{noms[k]}</small>{E(v)}</span>'
+    noms = t({"jour": "daytime", "aprem": "afternoon", "soir": "evening", "nuit": "night"}, {"jour": "journée", "aprem": "après-midi", "soir": "soirée", "nuit": "nuit"}, {"jour": "día", "aprem": "tarde", "soir": "tarde-noche", "nuit": "noche"})
+    def one(v):
+        frm = re.match(r"\D+", v)
+        return f'{E(frm.group(0)) if frm else ""}{ht(amount(v))}<em class="up-ttc">{ttc_txt(amount(v))}</em>'
+    return "".join(f'<span class="up" data-slot="{k}"{"" if k == "jour" else " hidden"}><small>{noms[k]}</small>{one(v)}</span>'
                    for (k, *_), v in zip(SLOTS, prix))
 
 
@@ -1078,7 +1111,7 @@ def urgence_section():
       <a class="urg-call" href="{TEL_HREF}" data-track="call_urgence"><span class="ring">{ico("i-phone")}</span><span><small>{t("Direct line", "Ligne directe", "Línea directa")}</small><b>{TEL}</b></span></a>
     </div>
     {urgences_block()}
-    <p class="urg-foot">{t('Prices shown for the current time in Paris. Weekends and public holidays: evening rate from 8am to 10pm, night rate from 10pm to 8am. <a href="/prices/">Full price list</a> · <a href="/emergency/">What to do in an emergency</a>', 'Prix affichés pour l\'heure actuelle à Paris. Week-ends et jours fériés : tarif de soirée de 8h à 22h, tarif de nuit de 22h à 8h. <a href="/prices/">Tous nos tarifs</a> · <a href="/emergency/">Que faire en cas d\'urgence</a>', 'Precios mostrados para la hora actual en París. Fines de semana y festivos: tarifa de tarde de 8:00 a 22:00 y tarifa de noche de 22:00 a 8:00. <a href="/prices/">Todos nuestros precios</a> · <a href="/emergency/">Qué hacer en caso de urgencia</a>')}</p>
+    <p class="urg-foot">{t('Prices shown for the current time in Paris. Weekdays: daytime rate from 8am to 2pm, afternoon rate from 2pm to 6pm. Weekends and public holidays: evening rate from 8am to 10pm, night rate from 10pm to 8am. <a href="/prices/">Full price list</a> · <a href="/emergency/">What to do in an emergency</a>', 'Prix affichés pour l\'heure actuelle à Paris. En semaine : tarif de journée de 8h à 14h, tarif d\'après-midi de 14h à 18h. Week-ends et jours fériés : tarif de soirée de 8h à 22h, tarif de nuit de 22h à 8h. <a href="/prices/">Tous nos tarifs</a> · <a href="/emergency/">Que faire en cas d\'urgence</a>', 'Precios mostrados para la hora actual en París. Entre semana: tarifa de día de 8:00 a 14:00 y de tarde de 14:00 a 18:00. Fines de semana y festivos: tarifa de tarde-noche de 8:00 a 22:00 y tarifa de noche de 22:00 a 8:00. <a href="/prices/">Todos nuestros precios</a> · <a href="/emergency/">Qué hacer en caso de urgencia</a>')}</p>
   </div>
 </section>'''
 
@@ -1086,7 +1119,7 @@ def urgence_section():
 def svc_cards(lst=None):
     out = []
     for s in (lst if lst is not None else SVC_URG):
-        prix = (f'<small>{t("from (incl. VAT)", "dès (TTC)", "desde (IVA incl.)")}</small><b>{eur(s["prix_num"])}</b>' if s["prix_num"]
+        prix = (f'<small>{t("from (excl. VAT)", "dès (HT)", "desde (sin IVA)")}</small><b>{eur(s["prix_num"])}</b><small>{ttc_txt(s["prix_num"])}</small>' if s["prix_num"]
                 else t("<small>price</small><b>Free quote</b>", "<small>prix</small><b>Devis gratuit</b>", "<small>precio</small><b>Presupuesto gratuito</b>"))
         ph = photo(s["slug"], s["nom"], "svc-photo", "(max-width: 760px) 100vw, 380px")
         out.append(f'''<article class="svc{" has-photo" if ph else ""}">
@@ -1117,7 +1150,7 @@ def svc_tiles():
   {ph(s)}
   <span class="stile-body"><span class="svc-ic">{ico(s["icon"])}</span>
   <b>{E(s["court"])}</b>
-  <span class="stile-p">{(t("from ", "dès ", "desde ") + eur(s["prix_num"])) if s["prix_num"] else t("Free quote", "Devis gratuit", "Presupuesto gratuito")}</span></span>
+  <span class="stile-p">{(t("from ", "dès ", "desde ") + ht(s["prix_num"]) + f'<small>{ttc_txt(s["prix_num"])}</small>') if s["prix_num"] else t("Free quote", "Devis gratuit", "Presupuesto gratuito")}</span></span>
   {'<span class="stile-tag">24/7</span>' if s["cat"] == "urgence" else ""}
 </a>''' for s in SERVICES)
     return f'<div class="stiles">{tiles}</div><p class="stiles-more"><a class="text-link" href="/services/">{t("All services, prices and details", "Tous les services, prix et détails", "Todos los servicios, precios y detalles")} {ico("i-arrow", "ic sm")}</a></p>'
@@ -1134,21 +1167,21 @@ def articles_cards(lst):
 
 def engagements():
     items = t([
-        ("i-euro", "Price given before we travel", "You describe the situation and we give you the price including VAT. It doesn't change on the way."),
+        ("i-euro", "Price given before we travel", "You describe the situation and we give you the price, excluding and including VAT. It doesn't change on the way."),
         ("i-file", "Signed quote before any work", "As required by French regulations: nothing starts without your written agreement."),
         ("i-door", "Damage-free opening first", "Shims, picking, cylinder bypass: we preserve your lock whenever possible."),
         ("i-shield", "Leading brands", "Cylinders and locks from recognized manufacturers, A2P-certified models on request."),
         ("i-card", "Transparent payment", "Card, cash or bank transfer, with a detailed invoice every time."),
         ("i-phone", "A locksmith on the line", "No call center: a professional answers, day and night, in English or French."),
     ], [
-        ("i-euro", "Prix annoncé avant le déplacement", "Vous décrivez la situation, nous vous annonçons le prix TTC. Il ne change pas en route."),
+        ("i-euro", "Prix annoncé avant le déplacement", "Vous décrivez la situation, nous vous annonçons le prix HT et TTC. Il ne change pas en route."),
         ("i-file", "Devis signé avant toute intervention", "Comme l'exige la réglementation : rien ne commence sans votre accord écrit."),
         ("i-door", "Ouverture sans casse en priorité", "Lames, crochetage, contournement du cylindre : nous préservons votre serrure chaque fois que c'est possible."),
         ("i-shield", "Grandes marques", "Cylindres et serrures de fabricants reconnus, modèles certifiés A2P sur demande."),
         ("i-card", "Paiement transparent", "Carte, espèces ou virement, avec une facture détaillée à chaque fois."),
         ("i-phone", "Un serrurier au bout du fil", "Pas de centre d'appels : un professionnel vous répond, de jour comme de nuit, en français ou en anglais."),
     ], [
-        ("i-euro", "Precio anunciado antes del desplazamiento", "Usted describe la situación y le damos el precio con IVA. No cambia por el camino."),
+        ("i-euro", "Precio anunciado antes del desplazamiento", "Usted describe la situación y le damos el precio sin IVA y con IVA. No cambia por el camino."),
         ("i-file", "Presupuesto firmado antes de cualquier trabajo", "Como exige la normativa francesa: nada empieza sin su acuerdo por escrito."),
         ("i-door", "Primero, apertura sin daños", "Láminas, ganzúas, apertura del bombín sin romperlo: conservamos su cerradura siempre que es posible."),
         ("i-shield", "Grandes marcas", "Bombines y cerraduras de fabricantes reconocidos, modelos con certificación A2P a petición."),
@@ -1176,7 +1209,7 @@ def build_home():
       <div class="cta-row">{btn_call(cls="btn btn-gold btn-xl", track="call_hero")}{btn_wa(cls="btn btn-wa btn-xl", track="wa_hero")}</div>
       <div class="hero-proof">
         {google_badge("g-badge dark")}
-        <ul class="proof-list"><li>{ico("i-check")}{t("Door opening from €110", "Ouverture de porte dès 110 €", "Apertura de puerta desde 110 €")}</li><li>{ico("i-check")}{t("No hidden fees", "Aucun frais caché", "Sin gastos ocultos")}</li><li>{ico("i-check")}{t("Invoice for your insurer", "Facture pour votre assurance", "Factura para su seguro")}</li></ul>
+        <ul class="proof-list"><li>{ico("i-check")}{t("Door opening from €110 excl. VAT (€132 incl. VAT)", "Ouverture de porte dès 110 € HT (132 € TTC)", "Apertura de puerta desde 110 € sin IVA (132 € IVA incl.)")}</li><li>{ico("i-check")}{t("No hidden fees", "Aucun frais caché", "Sin gastos ocultos")}</li><li>{ico("i-check")}{t("Invoice for your insurer", "Facture pour votre assurance", "Factura para su seguro")}</li></ul>
       </div>
     </div>
     <div class="hero-visual">
@@ -1235,14 +1268,14 @@ def build_home():
     <div class="sec-head center"><span class="eyebrow light">{t("How it works", "Comment ça se passe", "Cómo funciona")}</span><h2>{t("What happens when you call us", "Ce qui se passe quand vous nous appelez", "Qué pasa cuando nos llama")}</h2></div>
     <ol class="steps">
       {t('''<li><b>1</b><h3>You call</h3><p>You describe the door and the situation, or send a photo on WhatsApp.</p></li>
-      <li><b>2</b><h3>Price given</h3><p>You get the price including VAT straight away, before the locksmith sets off.</p></li>
+      <li><b>2</b><h3>Price given</h3><p>You get the price, excluding and including VAT, straight away, before the locksmith sets off.</p></li>
       <li><b>3</b><h3>Signed quote</h3><p>On site, the price is confirmed in writing. Nothing starts without your signature.</p></li>
       <li><b>4</b><h3>Work &amp; invoice</h3><p>Careful work and a detailed invoice to send to your insurer.</p></li>''',
       '''<li><b>1</b><h3>Vous appelez</h3><p>Vous décrivez la porte et la situation, ou vous envoyez une photo sur WhatsApp.</p></li>
-      <li><b>2</b><h3>Prix annoncé</h3><p>Vous connaissez tout de suite le prix TTC, avant le départ du serrurier.</p></li>
+      <li><b>2</b><h3>Prix annoncé</h3><p>Vous connaissez tout de suite le prix HT et TTC, avant le départ du serrurier.</p></li>
       <li><b>3</b><h3>Devis signé</h3><p>Sur place, le prix est confirmé par écrit. Rien ne commence sans votre signature.</p></li>
       <li><b>4</b><h3>Intervention et facture</h3><p>Un travail soigné et une facture détaillée à transmettre à votre assureur.</p></li>''', '''<li><b>1</b><h3>Usted llama</h3><p>Describe la puerta y la situación, o nos envía una foto por WhatsApp.</p></li>
-      <li><b>2</b><h3>Precio anunciado</h3><p>Conoce al momento el precio con IVA, antes de que salga el cerrajero.</p></li>
+      <li><b>2</b><h3>Precio anunciado</h3><p>Conoce al momento el precio sin IVA y con IVA, antes de que salga el cerrajero.</p></li>
       <li><b>3</b><h3>Presupuesto firmado</h3><p>En el sitio, el precio se confirma por escrito. Nada empieza sin su firma.</p></li>
       <li><b>4</b><h3>Trabajo y factura</h3><p>Un trabajo cuidadoso y una factura detallada para enviar a su aseguradora.</p></li>''')}
     </ol>
@@ -1293,8 +1326,8 @@ def build_home():
           {"@context": "https://schema.org", "@type": "WebSite", "name": NOM, "url": URL + "/", "inLanguage": LANG, "publisher": {"@id": BID}}]
     page("/", t("Locksmith Paris 24/7 | Emergency & Lockout Service – Secure Locksmith", "Serrurier Paris 24h/24 | Dépannage & Urgence – Secure Locksmith",
                 "Cerrajero París 24/7 | Urgencias y Aperturas – Secure Locksmith"),
-         t(f"English-speaking locksmith in Paris, 24/7 across all 20 arrondissements. Door opening from €110 incl. VAT, price given before we travel, signed quote, invoice for your insurer. ☎ {TEL}",
-           f"Serrurier à Paris 24h/24 dans les 20 arrondissements. Ouverture de porte dès 110 € TTC, prix annoncé avant le déplacement, devis signé, facture pour votre assurance. ☎ {TEL}", f"Cerrajero en París 24/7 en los 20 distritos. Apertura de puerta desde 110 € IVA incl., precio anunciado antes del desplazamiento, presupuesto firmado, factura para su seguro. ☎ {TEL}"),
+         t(f"English-speaking locksmith in Paris, 24/7 across all 20 arrondissements. Door opening from €110 excl. VAT (€132 incl. VAT), price given before we travel, signed quote, invoice for your insurer. ☎ {TEL}",
+           f"Serrurier à Paris 24h/24 dans les 20 arrondissements. Ouverture de porte dès 110 € HT (132 € TTC), prix annoncé avant le déplacement, devis signé, facture pour votre assurance. ☎ {TEL}", f"Cerrajero en París 24/7 en los 20 distritos. Apertura de puerta desde 110 € sin IVA (132 € IVA incl.), precio anunciado antes del desplazamiento, presupuesto firmado, factura para su seguro. ☎ {TEL}"),
          body, ld)
 
 
@@ -1336,8 +1369,8 @@ def build_services():
     body += (assureurs_strip() + f'<section class="sec"><div class="wrap"><div class="sec-head"><span class="eyebrow">{t("Brands", "Marques", "Marcas")}</span><h2>{t("All the major brands", "Toutes les grandes marques", "Todas las grandes marcas")}</h2></div>{marques_block()}</div></section>'
              + contact_band(source="/services/"))
     page("/services/", t(f"Locksmith services in Paris 24/7 | {NOM}", f"Services de serrurerie à Paris 24h/24 | {NOM}", f"Servicios de cerrajería en París 24/7 | {NOM}"),
-         t("All our locksmith services in Paris: door opening from €110, jammed locks, broken keys, lock replacement, smart locks, break-in repair, armored doors.",
-           "Tous nos services de serrurier à Paris : ouverture de porte dès 110 €, serrure bloquée, clé cassée, changement de serrure, serrure connectée, sécurisation après effraction, portes blindées.", "Todos nuestros servicios de cerrajero en París: apertura de puerta desde 110 €, cerradura bloqueada, llave rota, cambio de cerradura, cerradura inteligente, seguridad tras un robo, puertas blindadas."),
+         t("All our locksmith services in Paris: door opening from €110 excl. VAT (€132 incl. VAT), jammed locks, broken keys, lock replacement, smart locks, break-in repair, armored doors.",
+           "Tous nos services de serrurier à Paris : ouverture de porte dès 110 € HT (132 € TTC), serrure bloquée, clé cassée, changement de serrure, serrure connectée, sécurisation après effraction, portes blindées.", "Todos nuestros servicios de cerrajero en París: apertura de puerta desde 110 € sin IVA (132 € IVA incl.), cerradura bloqueada, llave rota, cambio de cerradura, cerradura inteligente, seguridad tras un robo, puertas blindadas."),
          body, [ld_business(), ld_crumbs([(t("Services", "Services", "Servicios"), "/services/")])], active="/services/")
 
     for s in SERVICES:
@@ -1350,12 +1383,12 @@ def build_services():
   {video_card(s["slug"], "inline")}
   {ph}
   {before_after(s)}
-  <div class="note-box">{ico("i-euro")}<p>{t("Price:", "Prix :", "Precio:")} {prix_txt(s, True)}. {t('The exact price is given on the phone and confirmed in a written quote before any work. <a href="/prices/">Day, evening and night prices</a>', 'Le prix exact est annoncé au téléphone et confirmé par un devis écrit avant toute intervention. <a href="/prices/">Tarifs de jour, de soirée et de nuit</a>', 'El precio exacto se anuncia por teléfono y se confirma con un presupuesto escrito antes de cualquier trabajo. <a href="/prices/">Precios de día, de tarde y de noche</a>')}</p></div>
+  <div class="note-box">{ico("i-euro")}<p>{t("Price:", "Prix :", "Precio:")} {prix_txt(s, True)}. {t('The exact price is given on the phone and confirmed in a written quote before any work. <a href="/prices/">Day, afternoon, evening and night prices</a>', 'Le prix exact est annoncé au téléphone et confirmé par un devis écrit avant toute intervention. <a href="/prices/">Tarifs de journée, d\'après-midi, de soirée et de nuit</a>', 'El precio exacto se anuncia por teléfono y se confirma con un presupuesto escrito antes de cualquier trabajo. <a href="/prices/">Precios de día, tarde, tarde-noche y noche</a>')}</p></div>
   {secs}
   <h2>{E(s["court"])}{t(": choose your arrondissement", " : choisissez votre arrondissement", ": elija su distrito")}</h2>
   {arr_grid(link=lambda z: f"{z['url']}#{s['slug']}", cls="arr-grid compact")}
   <h2>{t("A clear, all-inclusive price", "Un prix clair, tout compris", "Un precio claro, todo incluido")}</h2>
-  <p>{t("The price you are given on the phone includes VAT and labor. It is confirmed in a written quote before any work: if the situation on site turns out to be different from what you described, the locksmith explains why and offers a new quote, which you are free to refuse.", "Le prix annoncé au téléphone comprend la TVA et la main-d'œuvre. Il est confirmé par un devis écrit avant toute intervention : si la situation sur place est différente de ce que vous avez décrit, le serrurier vous explique pourquoi et vous propose un nouveau devis, que vous êtes libre de refuser.", "El precio que se le anuncia por teléfono incluye el IVA y la mano de obra. Se confirma con un presupuesto escrito antes de cualquier trabajo: si la situación en el sitio es distinta de la que describió, el cerrajero le explica por qué y le propone un nuevo presupuesto, que usted es libre de rechazar.")}</p>
+  <p>{t("The price you are given on the phone includes labor; it is given excluding VAT, with the amount including VAT (20% VAT). It is confirmed in a written quote before any work: if the situation on site turns out to be different from what you described, the locksmith explains why and offers a new quote, which you are free to refuse.", "Le prix annoncé au téléphone comprend la main-d'œuvre ; il vous est donné HT, avec son montant TTC (TVA 20 %). Il est confirmé par un devis écrit avant toute intervention : si la situation sur place est différente de ce que vous avez décrit, le serrurier vous explique pourquoi et vous propose un nouveau devis, que vous êtes libre de refuser.", "El precio que se le anuncia por teléfono incluye la mano de obra; se le da sin IVA, con su importe IVA incluido (IVA del 20 %). Se confirma con un presupuesto escrito antes de cualquier trabajo: si la situación en el sitio es distinta de la que describió, el cerrajero le explica por qué y le propone un nuevo presupuesto, que usted es libre de rechazar.")}</p>
   <div class="trust-duo">{inclus_block()}{engagements_short()}</div>
   <h2>{t("Frequently asked questions", "Questions fréquentes", "Preguntas frecuentes")}</h2>
   {faq_html(s["faq"])}
@@ -1374,10 +1407,10 @@ def build_services():
         ld = [ld_business(), ld_crumbs([(t("Services", "Services", "Servicios"), "/services/"), (s["court"], path)]), ld_faq(s["faq"]),
               {"@context": "https://schema.org", "@type": "Service", "name": s["nom"], "serviceType": s["nom"], "url": URL + path,
                "provider": {"@id": BID}, "areaServed": {"@type": "City", "name": "Paris"},
-               **({"offers": {"@type": "Offer", "priceSpecification": {"@type": "PriceSpecification", "minPrice": s["prix_num"], "priceCurrency": "EUR"}}} if s["prix_num"] else {})}]
+               **({"offers": {"@type": "Offer", "priceSpecification": {"@type": "PriceSpecification", "minPrice": s["prix_num"], "priceCurrency": "EUR", "valueAddedTaxIncluded": False}}} if s["prix_num"] else {})}]
         if s["slug"] in VIDEOS:
             ld.append(ld_video(s["slug"], path))
-        page(path, t(f'{s["nom"]} Paris 24/7 – {s["prix"]} | {NOM}', f'{s["nom"]} à Paris 24h/24 – {s["prix"]} | {NOM}', f'{s["nom"]} en París 24/7 – {s["prix"]} | {NOM}'),
+        page(path, t(f'{s["nom"]} Paris 24/7 – {prix_court(s)} | {NOM}', f'{s["nom"]} à Paris 24h/24 – {prix_court(s)} | {NOM}', f'{s["nom"]} en París 24/7 – {prix_court(s)} | {NOM}'),
              t(f'{s["nom"]} in Paris, 24/7. {s["resume"]} Price given before we travel. ☎ {TEL}',
                f'{s["nom"]} à Paris, 24h/24. {s["resume"]} Prix annoncé avant le déplacement. ☎ {TEL}', f'{s["nom"]} en París, 24/7. {s["resume"]} Precio anunciado antes del desplazamiento. ☎ {TEL}'), body, ld, active="/services/")
 
@@ -1406,20 +1439,20 @@ def de(x):
 def arr_faq(z):
     if LANG == "es":
         return [
-            (f"¿Cuánto cuesta un cerrajero {z['a_court']}?", f"Abrir una puerta cerrada de golpe {z['a']} cuesta 110 € IVA incl. entre semana de día, 160 € por la tarde y los fines de semana, y 220 € por la noche. El cambio de bombín empieza en 160 €. El precio siempre se anuncia antes del desplazamiento y se confirma por escrito."),
+            (f"¿Cuánto cuesta un cerrajero {z['a_court']}?", f"Abrir una puerta cerrada de golpe {z['a']} cuesta 110 € sin IVA (132 € IVA incl.) entre semana de 8:00 a 14:00, 150 € (180 € IVA incl.) de 14:00 a 18:00, 160 € (192 € IVA incl.) por la tarde-noche y los fines de semana, y 220 € (264 € IVA incl.) por la noche. El cambio de bombín empieza en 160 € (192 € IVA incl.). El precio siempre se anuncia antes del desplazamiento y se confirma por escrito."),
             (f"¿Cuánto tardan en llegar {z['a']}?", "Unos 30 minutos de media. El tiempo exacto depende del tráfico de París y se le anuncia por teléfono antes de que salga el cerrajero."),
             (f"¿Trabajan de noche {z['a_court']}?", "Sí, 24/7, domingos y festivos incluidos, con una tarifa de noche anunciada de antemano."),
             ("¿Me reembolsarán la factura?", "Nuestra factura detallada es aceptada por las aseguradoras de hogar francesas. El reembolso depende de su póliza (robo, hurto o pérdida de llaves)."),
         ]
     if LANG == "fr":
         return [
-            (f"Combien coûte un serrurier {z['a_court']} ?", f"L'ouverture d'une porte claquée {z['a']} coûte 110 € TTC en semaine en journée, 160 € en soirée et le week-end, et 220 € la nuit. Un changement de cylindre démarre à 160 €. Le prix est toujours annoncé avant le déplacement et confirmé par écrit."),
+            (f"Combien coûte un serrurier {z['a_court']} ?", f"L'ouverture d'une porte claquée {z['a']} coûte 110 € HT (132 € TTC) en semaine de 8h à 14h, 150 € (180 € TTC) de 14h à 18h, 160 € (192 € TTC) en soirée et le week-end, et 220 € (264 € TTC) la nuit. Un changement de cylindre démarre à 160 € (192 € TTC). Le prix est toujours annoncé avant le déplacement et confirmé par écrit."),
             (f"En combien de temps pouvez-vous arriver {z['a']} ?", "Environ 30 minutes en moyenne. Le délai exact dépend de la circulation parisienne et vous est annoncé au téléphone avant le départ du serrurier."),
             (f"Intervenez-vous la nuit {z['a_court']} ?", "Oui, 24h/24 et 7j/7, dimanches et jours fériés compris, avec un tarif de nuit annoncé à l'avance."),
             ("Ma facture sera-t-elle remboursée ?", "Notre facture détaillée est acceptée par les assureurs habitation. Le remboursement dépend de votre contrat (effraction, vol ou perte de clés)."),
         ]
     return [
-        (f"How much does a locksmith cost {z['a_court']}?", f"Opening a slammed door {z['a']} costs €110 incl. VAT on weekdays, €160 in the evening and on weekends and €220 at night. A cylinder replacement starts at €160. The price is always given before we travel and confirmed in writing."),
+        (f"How much does a locksmith cost {z['a_court']}?", f"Opening a slammed door {z['a']} costs €110 excl. VAT (€132 incl. VAT) on weekdays from 8am to 2pm, €150 (€180 incl. VAT) from 2pm to 6pm, €160 (€192 incl. VAT) in the evening and on weekends and €220 (€264 incl. VAT) at night. A cylinder replacement starts at €160 (€192 incl. VAT). The price is always given before we travel and confirmed in writing."),
         (f"How quickly can you get here {z['a']}?", "About 30 minutes on average. The exact time depends on Paris traffic and is given on the phone before the locksmith sets off."),
         (f"Do you work at night {z['a_court']}?", "Yes, 24/7, including Sundays and public holidays, with a night rate given in advance."),
         ("Will my invoice be reimbursed?", "Our detailed invoice is accepted by French home insurers. Reimbursement depends on your policy (break-in, theft or loss of keys)."),
@@ -1432,7 +1465,7 @@ def local_services(z, i, lst):
         k = i + SERVICES.index(s)
         loc_ = SVC_LOCAL[s["slug"]]
         intro = loc_["intros"][k % 3].format(a=z["a"], nom=E(NOM))
-        prix = f'{t("from", "dès", "desde")} <b>{eur(s["prix_num"])}</b>' if s["prix_num"] else f'<b>{t("free quote", "sur devis gratuit", "presupuesto gratuito")}</b>'
+        prix = f'{t("from", "dès", "desde")} <b>{ht(s["prix_num"])}</b> ({ttc_txt(s["prix_num"])})' if s["prix_num"] else f'<b>{t("free quote", "sur devis gratuit", "presupuesto gratuito")}</b>'
         ph = photo(s["slug"], "", "sl-photo", "(max-width: 760px) 100vw, 540px")
         if ph and os.path.exists(os.path.join(ROOT, "assets", "img", "thumbs", f'{s["slug"]}.webp')):
             # sur téléphone, la miniature légère (11 Ko) au lieu de la grande photo
@@ -1469,8 +1502,8 @@ def build_arr_pages():
   </div>
 </div></section>''' + reviews_block() + contact_band(source="/locksmith-paris/")
     page("/locksmith-paris/", t(f"Locksmith Paris: all 20 arrondissements 24/7 | {NOM}", f"Serrurier Paris : les 20 arrondissements 24h/24 | {NOM}", f"Cerrajero París: los 20 distritos 24/7 | {NOM}"),
-         t(f"Locksmith everywhere in Paris, from the 1st to the 20th arrondissement, 24/7. Door opening from €110 incl. VAT, price given before we travel. ☎ {TEL}",
-           f"Serrurier partout dans Paris, du 1er au 20e arrondissement, 24h/24. Ouverture de porte dès 110 € TTC, prix annoncé avant le déplacement. ☎ {TEL}", f"Cerrajero en todo París, del distrito 1 al 20, 24/7. Apertura de puerta desde 110 € IVA incl., precio anunciado antes del desplazamiento. ☎ {TEL}"),
+         t(f"Locksmith everywhere in Paris, from the 1st to the 20th arrondissement, 24/7. Door opening from €110 excl. VAT (€132 incl. VAT), price given before we travel. ☎ {TEL}",
+           f"Serrurier partout dans Paris, du 1er au 20e arrondissement, 24h/24. Ouverture de porte dès 110 € HT (132 € TTC), prix annoncé avant le déplacement. ☎ {TEL}", f"Cerrajero en todo París, del distrito 1 al 20, 24/7. Apertura de puerta desde 110 € sin IVA (132 € IVA incl.), precio anunciado antes del desplazamiento. ☎ {TEL}"),
          body, [ld_business(full=True), ld_crumbs([(t("Arrondissements", "Arrondissements", "Distritos"), "/locksmith-paris/")])], active="/locksmith-paris/")
 
     serrurier = t("Locksmith", "Serrurier", "Cerrajero")
@@ -1482,7 +1515,7 @@ def build_arr_pages():
         intro = intro[0].upper() + intro[1:]
         facts = f'''<div class="facts">
   <div><small>{t("Postcode", "Code postal", "Código postal")}</small><b>{E(" / ".join(z["cp"]))}</b></div>
-  <div><small>{t("Door opening", "Ouverture de porte", "Apertura de puerta")}</small><b>{t("from", "dès", "desde")} {eur(110)}</b></div>
+  <div><small>{t("Door opening", "Ouverture de porte", "Apertura de puerta")}</small><b>{t("from", "dès", "desde")} {ht(110)}</b><small class="fact-ttc">{ttc_txt(110)}</small></div>
   <div><small>{t("Availability", "Disponibilité", "Disponibilidad")}</small><b>{t("24/7", "24h/24", "24/7")}</b></div>
   <div><small>{t("Average arrival", "Arrivée moyenne", "Llegada media")}</small><b>≈ 30 min</b></div>
 </div>'''
@@ -1533,8 +1566,8 @@ def build_arr_pages():
   <nav class="prev-next" aria-label="{t("Neighboring arrondissements", "Arrondissements voisins", "Distritos vecinos")}">{nav_arr}</nav>
 </article>'''
         h1 = f'{serrurier} {E(z["court"])} <em>{t("24/7", "24h/24", "24/7")}</em>'
-        lead = t(f'Door opening from €110 incl. VAT, jammed locks, broken keys, lock replacement {E(z["a"])} ({E(z["surnom"])}). Price given before we travel, free quote.',
-                 f'Ouverture de porte dès 110 € TTC, serrure bloquée, clé cassée, changement de serrure {E(z["a"])} ({E(z["surnom"])}). Prix annoncé avant le déplacement, devis gratuit.', f'Apertura de puerta desde 110 € IVA incl., cerradura bloqueada, llave rota, cambio de cerradura {E(z["a"])} ({E(z["surnom"])}). Precio anunciado antes del desplazamiento, presupuesto gratuito.')
+        lead = t(f'Door opening from €110 excl. VAT (€132 incl. VAT), jammed locks, broken keys, lock replacement {E(z["a"])} ({E(z["surnom"])}). Price given before we travel, free quote.',
+                 f'Ouverture de porte dès 110 € HT (132 € TTC), serrure bloquée, clé cassée, changement de serrure {E(z["a"])} ({E(z["surnom"])}). Prix annoncé avant le déplacement, devis gratuit.', f'Apertura de puerta desde 110 € sin IVA (132 € IVA incl.), cerradura bloqueada, llave rota, cambio de cerradura {E(z["a"])} ({E(z["surnom"])}). Precio anunciado antes del desplazamiento, presupuesto gratuito.')
         crumb_items = [(t("Arrondissements", "Arrondissements", "Distritos"), "/locksmith-paris/"), (z["court"], None)]
         body = hero(crumb_items, h1, lead, ticks(t(["Free quote", "No hidden fees", "Nights, weekends, holidays"], ["Devis gratuit", "Aucun frais caché", "Nuits, week-ends, jours fériés"], ["Presupuesto gratuito", "Sin gastos ocultos", "Noches, fines de semana, festivos"]), "ticks light inline"),
                     kicker=f"{z['cp'][0]} · {z['surnom']}", bg=zone_bg(z))
@@ -1546,10 +1579,10 @@ def build_arr_pages():
               {"@context": "https://schema.org", "@type": "Service", "name": f"{serrurier} {z['nom']}", "serviceType": t("24/7 locksmith services", "Serrurerie 24h/24", "Cerrajería 24/7"),
                "url": URL + path, "provider": {"@id": BID},
                "areaServed": {"@type": "AdministrativeArea", "name": z["nom"], "postalCode": z["cp"][0]},
-               "offers": {"@type": "Offer", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 110, "priceCurrency": "EUR"}}}]
+               "offers": {"@type": "Offer", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 110, "priceCurrency": "EUR", "valueAddedTaxIncluded": False}}}]
         page(path, t(f"Locksmith {z['court']} ({z['cp'][0]}) 24/7 – {TEL}", f"Serrurier {z['court']} ({z['cp'][0]}) 24h/24 – {TEL}", f"Cerrajero {z['court']} ({z['cp'][0]}) 24/7 – {TEL}"),
-             t(f"Locksmith {z['court']} ({z['cp'][0]}), 24/7: door opening from €110 incl. VAT, jammed locks, broken keys, lock replacement. Price given before we travel. ☎ {TEL}",
-               f"Serrurier {z['court']} ({z['cp'][0]}), 24h/24 : ouverture de porte dès 110 € TTC, serrure bloquée, clé cassée, changement de serrure. Prix annoncé avant le déplacement. ☎ {TEL}", f"Cerrajero {z['court']} ({z['cp'][0]}), 24/7: apertura de puerta desde 110 € IVA incl., cerradura bloqueada, llave rota, cambio de cerradura. Precio anunciado antes del desplazamiento. ☎ {TEL}"),
+             t(f"Locksmith {z['court']} ({z['cp'][0]}), 24/7: door opening from €110 excl. VAT (€132 incl. VAT), jammed locks, broken keys, lock replacement. Price given before we travel. ☎ {TEL}",
+               f"Serrurier {z['court']} ({z['cp'][0]}), 24h/24 : ouverture de porte dès 110 € HT (132 € TTC), serrure bloquée, clé cassée, changement de serrure. Prix annoncé avant le déplacement. ☎ {TEL}", f"Cerrajero {z['court']} ({z['cp'][0]}), 24/7: apertura de puerta desde 110 € sin IVA (132 € IVA incl.), cerradura bloqueada, llave rota, cambio de cerradura. Precio anunciado antes del desplazamiento. ☎ {TEL}"),
              body, ld, active="/locksmith-paris/")
 
 
@@ -1631,7 +1664,7 @@ SVC_LOCAL = {
     },
     "mailbox-lock": {
         "intros": [
-            "Lost your mailbox key {a}? We replace the lock with a compatible model and new keys, for €110 incl. VAT on a standard model.",
+            "Lost your mailbox key {a}? We replace the lock with a compatible model and new keys, for €110 excl. VAT (€132 incl. VAT) on a standard model.",
             "Just moved in {a} and don't know who has the mailbox key? Changing the lock takes little time and protects your mail.",
             "Mailbox lock forced or jammed {a}: we open it without damaging the flap and fit a new lock.",
         ],
@@ -1656,7 +1689,7 @@ def ld_tarifs():
         if not m:
             continue
         val = int(re.sub(r"\D", "", m.group(0)))
-        spec = {"@type": "PriceSpecification", "priceCurrency": "EUR", "valueAddedTaxIncluded": True}
+        spec = {"@type": "PriceSpecification", "priceCurrency": "EUR", "valueAddedTaxIncluded": False}
         spec.update({"minPrice": val} if jour.startswith(("From", "À partir", "Desde")) else {"price": val})
         offers.append({"@type": "Offer", "name": p, "priceSpecification": spec, "itemOffered": {"@type": "Service", "name": p}, "seller": {"@id": BID}})
     return {"@context": "https://schema.org", "@type": "OfferCatalog", "name": t(f"{NOM} prices", f"Tarifs {NOM}", f"Precios {NOM}"), "url": URL + "/prices/", "itemListElement": offers}
@@ -1669,22 +1702,22 @@ def build_static():
                   "Les prix par prestation et par heure d'intervention. Tout est annoncé avant le déplacement et rien ne s'ajoute en route.", "Los precios por servicio y por hora de intervención. Todo se anuncia antes del desplazamiento y nada se añade por el camino."),
                 kicker=t("No hidden fees", "Aucun frais caché", "Sin gastos ocultos"))
     prose = t('''<h2>What the price includes</h2>
-      <ul><li>The locksmith's labor.</li><li>Travel within Paris, free if work is carried out.</li><li>VAT: all our prices include VAT.</li><li>A detailed invoice suitable for your insurer.</li></ul>
+      <ul><li>The locksmith's labor.</li><li>Travel within Paris, free if work is carried out.</li><li>VAT: our prices are shown excluding VAT; 20% VAT is added, and the amount including VAT is shown next to each price.</li><li>A detailed invoice suitable for your insurer.</li></ul>
       <h2>Our commitments</h2>
-      <ul><li><strong>Price given</strong> before the locksmith sets off.</li><li><strong>Written, signed quote</strong> before any work.</li><li><strong>No surprise surcharge</strong>: the evening or night rate is given on the phone.</li><li><strong>Certified equipment</strong> from recognized brands.</li></ul>
+      <ul><li><strong>Price given</strong> before the locksmith sets off.</li><li><strong>Written, signed quote</strong> before any work.</li><li><strong>No surprise surcharge</strong>: the afternoon, evening or night rate is given on the phone.</li><li><strong>Certified equipment</strong> from recognized brands.</li></ul>
       <h2>Broken keys, smart locks, break-ins</h2>
       <p>These jobs depend heavily on the situation: they come with a <strong>free quote</strong>, given on the phone and then confirmed in writing.</p>
       <h2>Payment</h2><p>Card, cash or bank transfer.</p>''',
               '''<h2>Ce que comprend le prix</h2>
-      <ul><li>La main-d'œuvre du serrurier.</li><li>Le déplacement dans Paris, offert si des travaux sont réalisés.</li><li>La TVA : tous nos prix sont TTC.</li><li>Une facture détaillée, conforme pour votre assurance.</li></ul>
+      <ul><li>La main-d'œuvre du serrurier.</li><li>Le déplacement dans Paris, offert si des travaux sont réalisés.</li><li>La TVA : nos prix sont affichés HT ; la TVA de 20 % s'ajoute, et le montant TTC est indiqué à côté de chaque prix.</li><li>Une facture détaillée, conforme pour votre assurance.</li></ul>
       <h2>Nos engagements</h2>
-      <ul><li><strong>Prix annoncé</strong> avant le départ du serrurier.</li><li><strong>Devis écrit et signé</strong> avant toute intervention.</li><li><strong>Aucune majoration surprise</strong> : le tarif de soirée ou de nuit est annoncé au téléphone.</li><li><strong>Matériel certifié</strong> de marques reconnues.</li></ul>
+      <ul><li><strong>Prix annoncé</strong> avant le départ du serrurier.</li><li><strong>Devis écrit et signé</strong> avant toute intervention.</li><li><strong>Aucune majoration surprise</strong> : le tarif d'après-midi, de soirée ou de nuit est annoncé au téléphone.</li><li><strong>Matériel certifié</strong> de marques reconnues.</li></ul>
       <h2>Clés cassées, serrures connectées, effractions</h2>
       <p>Ces interventions dépendent beaucoup de la situation : elles font l'objet d'un <strong>devis gratuit</strong>, annoncé au téléphone puis confirmé par écrit.</p>
       <h2>Paiement</h2><p>Carte bancaire, espèces ou virement.</p>''', '''<h2>Lo que incluye el precio</h2>
-      <ul><li>La mano de obra del cerrajero.</li><li>El desplazamiento dentro de París, gratuito si se realiza el trabajo.</li><li>El IVA: todos nuestros precios incluyen IVA.</li><li>Una factura detallada, válida para su aseguradora.</li></ul>
+      <ul><li>La mano de obra del cerrajero.</li><li>El desplazamiento dentro de París, gratuito si se realiza el trabajo.</li><li>El IVA: nuestros precios se muestran sin IVA; se añade el IVA del 20 % y el importe con IVA figura junto a cada precio.</li><li>Una factura detallada, válida para su aseguradora.</li></ul>
       <h2>Nuestros compromisos</h2>
-      <ul><li><strong>Precio anunciado</strong> antes de que salga el cerrajero.</li><li><strong>Presupuesto escrito y firmado</strong> antes de cualquier trabajo.</li><li><strong>Ningún recargo sorpresa</strong>: la tarifa de tarde o de noche se anuncia por teléfono.</li><li><strong>Material certificado</strong> de marcas reconocidas.</li></ul>
+      <ul><li><strong>Precio anunciado</strong> antes de que salga el cerrajero.</li><li><strong>Presupuesto escrito y firmado</strong> antes de cualquier trabajo.</li><li><strong>Ningún recargo sorpresa</strong>: la tarifa de tarde, de tarde-noche o de noche se anuncia por teléfono.</li><li><strong>Material certificado</strong> de marcas reconocidas.</li></ul>
       <h2>Llaves rotas, cerraduras inteligentes, robos</h2>
       <p>Estas intervenciones dependen mucho de la situación: se hacen con <strong>presupuesto gratuito</strong>, anunciado por teléfono y confirmado después por escrito.</p>
       <h2>Pago</h2><p>Tarjeta bancaria, efectivo o transferencia.</p>''')
@@ -1698,8 +1731,8 @@ def build_static():
   </div>
 </div></section>''' + assureurs_strip() + contact_band(source="/prices/")
     page("/prices/", t(f"Locksmith prices Paris – day, evening, night | {NOM}", f"Tarifs serrurier Paris – jour, soir, nuit | {NOM}", f"Precios de cerrajero en París – día, tarde, noche | {NOM}"),
-         t("Locksmith prices in Paris: slammed door opening €110 incl. VAT during the day, locked door from €180, cylinder replacement from €160. Evening and night rates shown.",
-           "Tarifs serrurier à Paris : ouverture de porte claquée 110 € TTC en journée, porte fermée à clé dès 180 €, changement de cylindre dès 160 €. Tarifs de soirée et de nuit affichés.", "Precios de cerrajero en París: apertura de puerta cerrada de golpe 110 € IVA incl. de día, puerta cerrada con llave desde 180 €, cambio de bombín desde 160 €. Tarifas de tarde y de noche publicadas."),
+         t("Locksmith prices in Paris: slammed door opening €110 excl. VAT (€132 incl. VAT) on weekdays from 8am to 2pm, locked door from €180 (€216 incl. VAT), cylinder replacement from €160 (€192 incl. VAT). Afternoon, evening and night rates shown.",
+           "Tarifs serrurier à Paris : ouverture de porte claquée 110 € HT (132 € TTC) en semaine de 8h à 14h, porte fermée à clé dès 180 € (216 € TTC), changement de cylindre dès 160 € (192 € TTC). Tarifs d'après-midi, de soirée et de nuit affichés.", "Precios de cerrajero en París: apertura de puerta cerrada de golpe 110 € sin IVA (132 € IVA incl.) entre semana de 8:00 a 14:00, puerta cerrada con llave desde 180 € (216 € IVA incl.), cambio de bombín desde 160 € (192 € IVA incl.). Tarifas de tarde, tarde-noche y noche publicadas."),
          body, [ld_business(), ld_crumbs([(t("Prices", "Tarifs", "Precios"), "/prices/")]), ld_tarifs()], active="/prices/")
 
     # Insurance
@@ -1794,18 +1827,18 @@ def build_static():
 <h2>Hosting</h2><p>Netlify, Inc. – 44 Montgomery Street, Suite 300, San Francisco, CA 94104, United States.</p>
 <h2>Intellectual property</h2><p>The texts, logo and graphic elements of this website belong to {E(NOM)}, unless otherwise stated. Insurance company and brand names are mentioned for information only and do not imply any partnership.</p>
 <h2>Consumer mediation</h2><p>In accordance with article L612-1 of the French Consumer Code, you may use a consumer mediator free of charge: {mediateur}.</p>
-<h2>Prices and quotes</h2><p>Prices shown are starting prices including VAT. In accordance with the French decree of 24 January 2017 on repair and maintenance call-outs in the building sector, a free, detailed quote is given and signed before any work, and a detailed invoice is provided at the end.</p>
+<h2>Prices and quotes</h2><p>Prices shown are starting prices excluding VAT; 20% VAT is added, and the amount including VAT is shown next to each price. In accordance with the French decree of 24 January 2017 on repair and maintenance call-outs in the building sector, a free, detailed quote is given and signed before any work, and a detailed invoice is provided at the end.</p>
 <h2>Liability</h2><p>The information on this website is provided for guidance and may change.</p>''',
              f'''<h2>Éditeur du site</h2><p>{"<br>".join(lignes)}</p>
 <h2>Hébergement</h2><p>Netlify, Inc. – 44 Montgomery Street, Suite 300, San Francisco, CA 94104, États-Unis.</p>
 <h2>Propriété intellectuelle</h2><p>Les textes, le logo et les éléments graphiques de ce site appartiennent à {E(NOM)}, sauf mention contraire. Les noms des compagnies d'assurance et des marques sont cités à titre informatif et n'impliquent aucun partenariat.</p>
 <h2>Médiation de la consommation</h2><p>Conformément à l'article L612-1 du Code de la consommation, vous pouvez recourir gratuitement à un médiateur de la consommation : {mediateur}.</p>
-<h2>Prix et devis</h2><p>Les prix affichés sont des prix de départ TTC. Conformément à l'arrêté du 24 janvier 2017 relatif aux prestations de dépannage, de réparation et d'entretien dans le secteur du bâtiment, un devis détaillé gratuit est remis et signé avant toute intervention, et une facture détaillée est remise à la fin.</p>
+<h2>Prix et devis</h2><p>Les prix affichés sont des prix de départ HT ; la TVA de 20 % s'ajoute, et le montant TTC est indiqué à côté de chaque prix. Conformément à l'arrêté du 24 janvier 2017 relatif aux prestations de dépannage, de réparation et d'entretien dans le secteur du bâtiment, un devis détaillé gratuit est remis et signé avant toute intervention, et une facture détaillée est remise à la fin.</p>
 <h2>Responsabilité</h2><p>Les informations de ce site sont fournies à titre indicatif et peuvent évoluer.</p>''', f'''<h2>Editor de la web</h2><p>{"<br>".join(lignes)}</p>
 <h2>Alojamiento</h2><p>Netlify, Inc. – 44 Montgomery Street, Suite 300, San Francisco, CA 94104, Estados Unidos.</p>
 <h2>Propiedad intelectual</h2><p>Los textos, el logotipo y los elementos gráficos de esta web pertenecen a {E(NOM)}, salvo que se indique lo contrario. Los nombres de las compañías de seguros y de las marcas se citan solo a título informativo y no implican ningún acuerdo.</p>
 <h2>Mediación de consumo</h2><p>De acuerdo con el artículo L612-1 del Código de Consumo francés, puede recurrir gratuitamente a un mediador de consumo: {mediateur}.</p>
-<h2>Precios y presupuestos</h2><p>Los precios mostrados son precios de partida con IVA incluido. De acuerdo con la orden francesa del 24 de enero de 2017 sobre las intervenciones de asistencia, reparación y mantenimiento en el sector de la construcción, se entrega un presupuesto detallado y gratuito, firmado antes de cualquier trabajo, y una factura detallada al final.</p>
+<h2>Precios y presupuestos</h2><p>Los precios mostrados son precios de partida sin IVA; se añade el IVA del 20 % y el importe con IVA figura junto a cada precio. De acuerdo con la orden francesa del 24 de enero de 2017 sobre las intervenciones de asistencia, reparación y mantenimiento en el sector de la construcción, se entrega un presupuesto detallado y gratuito, firmado antes de cualquier trabajo, y una factura detallada al final.</p>
 <h2>Responsabilidad</h2><p>La información de esta web se ofrece a título orientativo y puede cambiar.</p>'''),
            t(f"Legal notice | {NOM}", f"Mentions légales | {NOM}", f"Aviso legal | {NOM}"),
            t(f"Legal notice of the {NOM} website, locksmith in Paris.", f"Mentions légales du site {NOM}, serrurier à Paris.", f"Aviso legal de la web de {NOM}, cerrajero en París."), aside=False)
@@ -1842,7 +1875,7 @@ def build_static():
 URG_FAQ = [
     ("Do you really come at night and on Sundays?", "Yes, 24/7, public holidays included. The night rate (10pm–8am) is given on the phone before the locksmith sets off."),
     ("How quickly can you get here?", "About 30 minutes on average within Paris. The exact time depends on traffic and is given on the phone."),
-    ("How much does an emergency door opening cost?", "€110 incl. VAT on weekdays, €160 in the evening and on weekends, €220 at night for a slammed door. A locked door starts at €180 during the day."),
+    ("How much does an emergency door opening cost?", "€110 excl. VAT (€132 incl. VAT) on weekdays from 8am to 2pm, €150 (€180 incl. VAT) from 2pm to 6pm, €160 (€192 incl. VAT) in the evening and on weekends, €220 (€264 incl. VAT) at night for a slammed door. A locked door starts at €180 (€216 incl. VAT) on weekdays before 2pm."),
     ("What should I have ready when the locksmith arrives?", "If possible, an ID or proof of address: the locksmith must make sure you are the occupant. If your documents are inside, a neighbor, the caretaker or your host can vouch for you."),
     ("Can I refuse the quote on site?", "Yes. The quote is free and with no obligation: if you refuse it, nothing is done."),
 ]
@@ -1850,17 +1883,17 @@ URG_FAQ = [
 
 # Guide d'urgence : situation -> prix par tranche horaire (None = sur devis), service lié, conseil
 GUIDE = [
-    ("slammed", "Door slammed shut, keys inside", "door-opening", (110, 160, 220), False,
+    ("slammed", "Door slammed shut, keys inside", "door-opening", (110, 150, 160, 220), False,
      "Don't try a credit card or screwdriver on the latch: you would damage the strike plate. Most slammed doors open in minutes with no damage."),
-    ("locked", "Door locked with a key, keys lost", "door-opening", (180, 250, 280), True,
+    ("locked", "Door locked with a key, keys lost", "door-opening", (180, 250, 250, 280), True,
      "Ask the caretaker (gardien) or a neighbor whether they keep a spare. Opening without damage is still possible in many cases."),
-    ("jammed", "Lock jammed, key won't turn", "jammed-lock", (180, 250, 280), False,
+    ("jammed", "Lock jammed, key won't turn", "jammed-lock", (180, 250, 250, 280), False,
      "Stop forcing the key: you could snap it inside the cylinder. Don't spray oil into the lock."),
     ("broken", "Key broken in the lock", "broken-key", None, False,
      "Don't push the piece further in and never use glue. If it sticks out, pull it straight out with fine pliers."),
     ("burglary", "Burglary, door forced open", "break-in-repair", None, False,
      "Don't go in if someone may still be inside: call the police (17). Don't touch anything before they come."),
-    ("stolen", "Keys stolen, change the cylinder", "lock-replacement", (160, 210, 230), True,
+    ("stolen", "Keys stolen, change the cylinder", "lock-replacement", (160, 210, 210, 230), True,
      "If your ID or address was stolen with the keys, have the cylinder changed today."),
     ("smart", "Smart lock not responding", "smart-lock", None, False,
      "Look for your mechanical backup key and check whether the app shows a low battery."),
@@ -1935,7 +1968,7 @@ def build_urgence():
   <h2>{t("What to do in an emergency", "Que faire en cas d'urgence", "Qué hacer en caso de urgencia")}</h2>
   <ol class="urg-steps">{steps}</ol>
   <h2>{t("Our emergency prices", "Nos tarifs d'urgence", "Nuestros precios de urgencia")}</h2>
-  <p>{t("Our prices depend on the time of day: day (weekdays 8am–6pm), evening (weekdays 6pm–10pm) and night (10pm–8am). On Saturdays, Sundays and public holidays there is no daytime rate: the evening rate applies from 8am to 10pm. The current time slot is selected automatically.", "Nos prix dépendent de l'heure : journée (en semaine 8h–18h), soirée (en semaine 18h–22h) et nuit (22h–8h). Le samedi, le dimanche et les jours fériés, il n'y a pas de tarif de journée : le tarif de soirée s'applique de 8h à 22h. La tranche horaire actuelle est sélectionnée automatiquement.", "Nuestros precios dependen de la hora: día (entre semana 8:00–18:00), tarde (entre semana 18:00–22:00) y noche (22:00–8:00). Los sábados, domingos y festivos no hay tarifa de día: se aplica la tarifa de tarde de 8:00 a 22:00. La franja horaria actual se selecciona automáticamente.")}</p>
+  <p>{t("Our prices depend on the time of day: day (weekdays 8am–2pm), afternoon (weekdays 2pm–6pm), evening (weekdays 6pm–10pm) and night (10pm–8am). On Saturdays, Sundays and public holidays there is no daytime or afternoon rate: the evening rate applies from 8am to 10pm. The current time slot is selected automatically.", "Nos prix dépendent de l'heure : journée (en semaine 8h–14h), après-midi (en semaine 14h–18h), soirée (en semaine 18h–22h) et nuit (22h–8h). Le samedi, le dimanche et les jours fériés, il n'y a pas de tarif de journée ni d'après-midi : le tarif de soirée s'applique de 8h à 22h. La tranche horaire actuelle est sélectionnée automatiquement.", "Nuestros precios dependen de la hora: día (entre semana 8:00–14:00), tarde (entre semana 14:00–18:00), tarde-noche (entre semana 18:00–22:00) y noche (22:00–8:00). Los sábados, domingos y festivos no hay tarifa de día ni de tarde: se aplica la tarifa de tarde-noche de 8:00 a 22:00. La franja horaria actual se selecciona automáticamente.")}</p>
 </article>{side_box(t("Emergency: call now", "Urgence : appelez maintenant", "Urgencia: llame ahora"), t("A locksmith answers directly and gives you the price before setting off.", "Un serrurier vous répond directement et vous annonce le prix avant de partir.", "Un cerrajero le atiende directamente y le da el precio antes de salir."))}</div>
 <div class="wrap" style="margin-top:28px">{tarif_table()}</div></section>
 <section class="sec"><div class="wrap faq-wrap"><div class="sec-head"><span class="eyebrow">{t("Questions", "Questions", "Preguntas")}</span><h2>{t("Emergencies: your questions", "Urgences : vos questions", "Urgencias: sus preguntas")}</h2></div>{faq_html(URG_FAQ)}</div></section>'''
@@ -1943,8 +1976,8 @@ def build_urgence():
                                              t("A locksmith answers right away and gives you the price before travelling.", "Un serrurier vous répond tout de suite et vous annonce le prix avant de se déplacer.", "Un cerrajero le atiende al momento y le da el precio antes de desplazarse."),
                                              source="/emergency/")
     page("/emergency/", t(f"Emergency locksmith Paris 24/7 – {TEL} | {NOM}", f"Serrurier urgence Paris 24h/24 – {TEL} | {NOM}", f"Cerrajero urgente París 24/7 – {TEL} | {NOM}"),
-         t(f"Emergency locksmith in Paris, 24/7: lockouts from €110 incl. VAT, broken keys, jammed locks, burglaries. Arrival in about 30 min, price given before we travel. English spoken. ☎ {TEL}",
-           f"Serrurier en urgence à Paris, 24h/24 : porte claquée dès 110 € TTC, clé cassée, serrure bloquée, cambriolage. Arrivée en 30 min environ, prix annoncé avant le déplacement. ☎ {TEL}", f"Cerrajero urgente en París, 24/7: puerta cerrada de golpe desde 110 € IVA incl., llave rota, cerradura bloqueada, robo. Llegada en unos 30 min, precio anunciado antes del desplazamiento. ☎ {TEL}"),
+         t(f"Emergency locksmith in Paris, 24/7: lockouts from €110 excl. VAT (€132 incl. VAT), broken keys, jammed locks, burglaries. Arrival in about 30 min, price given before we travel. English spoken. ☎ {TEL}",
+           f"Serrurier en urgence à Paris, 24h/24 : porte claquée dès 110 € HT (132 € TTC), clé cassée, serrure bloquée, cambriolage. Arrivée en 30 min environ, prix annoncé avant le déplacement. ☎ {TEL}", f"Cerrajero urgente en París, 24/7: puerta cerrada de golpe desde 110 € sin IVA (132 € IVA incl.), llave rota, cerradura bloqueada, robo. Llegada en unos 30 min, precio anunciado antes del desplazamiento. ☎ {TEL}"),
          body, [ld_business(full=True), ld_crumbs([(crumb, "/emergency/")]), ld_faq(URG_FAQ)], active="/emergency/")
 
 
@@ -2190,7 +2223,7 @@ def build_seo():
     note = f"- Google rating: {CONFIG['avis_note']}/5 ({CONFIG['avis_nombre']} reviews)\n" if CONFIG["avis_note"] else ""
     write("llms.txt", f"""# {NOM}
 
-> English-speaking locksmith in Paris (75), across all 20 arrondissements, 24/7. Slammed door opening from €110 incl. VAT, price given on the phone before travelling, written quote signed before any work, invoice accepted by French home insurers.
+> English-speaking locksmith in Paris (75), across all 20 arrondissements, 24/7. Slammed door opening from €110 excl. VAT (€132 incl. VAT), price given on the phone before travelling, written quote signed before any work, invoice accepted by French home insurers.
 
 ## Information
 - Name: {NOM} ({CONFIG['raison_sociale']})
@@ -2206,7 +2239,7 @@ def build_seo():
 ## Services
 {svc}
 
-## Prices incl. VAT (day: weekdays 8am–6pm / evening: weekdays 6pm–10pm, weekends and public holidays 8am–10pm / night 10pm–8am)
+## Prices excl. VAT, VAT 20% on top (day: weekdays 8am–2pm / afternoon: weekdays 2pm–6pm / evening: weekdays 6pm–10pm, weekends and public holidays 8am–10pm / night 10pm–8am)
 {grille}
 
 ## Arrondissements
