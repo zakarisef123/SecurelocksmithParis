@@ -1019,7 +1019,7 @@ def hero_card(prix=None, label=None):
 # Home
 # ---------------------------------------------------------------------------
 HOME_FAQ = [
-    ("How much does it cost to open a door in Paris?", "A slammed door is opened for €110 incl. VAT on weekdays (8am–6pm), €160 in the evening and on weekends and €220 at night. The price is given on the phone, then confirmed in a written quote before any work."),
+    ("How much does it cost to open a door in Paris?", "A slammed door is opened for €110 incl. VAT on weekdays (8am–6pm), €165 in the evening and on weekends and €198 at night. The price is given on the phone, then confirmed in a written quote before any work."),
     ("Do you cover the whole of Paris?", "Yes, all 20 arrondissements, from the 1st to the 20th, 24/7, public holidays included. Our locksmiths are spread across the city so they can get to you quickly."),
     ("How quickly can you get here?", "About 30 minutes on average within Paris. The exact time depends on traffic and is given on the phone before the locksmith sets off."),
     ("Is the quote free?", "Yes, free and with no obligation. Nothing is done without your signature, and you remain free to say no."),
@@ -1406,20 +1406,20 @@ def de(x):
 def arr_faq(z):
     if LANG == "es":
         return [
-            (f"¿Cuánto cuesta un cerrajero {z['a_court']}?", f"Abrir una puerta cerrada de golpe {z['a']} cuesta 110 € IVA incl. entre semana de día, 160 € por la tarde y los fines de semana, y 220 € por la noche. El cambio de bombín empieza en 160 €. El precio siempre se anuncia antes del desplazamiento y se confirma por escrito."),
+            (f"¿Cuánto cuesta un cerrajero {z['a_court']}?", f"Abrir una puerta cerrada de golpe {z['a']} cuesta 110 € IVA incl. entre semana de día, 165 € por la tarde y los fines de semana, y 198 € por la noche. El cambio de bombín empieza en 160 €. El precio siempre se anuncia antes del desplazamiento y se confirma por escrito."),
             (f"¿Cuánto tardan en llegar {z['a']}?", "Unos 30 minutos de media. El tiempo exacto depende del tráfico de París y se le anuncia por teléfono antes de que salga el cerrajero."),
             (f"¿Trabajan de noche {z['a_court']}?", "Sí, 24/7, domingos y festivos incluidos, con una tarifa de noche anunciada de antemano."),
             ("¿Me reembolsarán la factura?", "Nuestra factura detallada es aceptada por las aseguradoras de hogar francesas. El reembolso depende de su póliza (robo, hurto o pérdida de llaves)."),
         ]
     if LANG == "fr":
         return [
-            (f"Combien coûte un serrurier {z['a_court']} ?", f"L'ouverture d'une porte claquée {z['a']} coûte 110 € TTC en semaine en journée, 160 € en soirée et le week-end, et 220 € la nuit. Un changement de cylindre démarre à 160 €. Le prix est toujours annoncé avant le déplacement et confirmé par écrit."),
+            (f"Combien coûte un serrurier {z['a_court']} ?", f"L'ouverture d'une porte claquée {z['a']} coûte 110 € TTC en semaine en journée, 165 € en soirée et le week-end, et 198 € la nuit. Un changement de cylindre démarre à 160 €. Le prix est toujours annoncé avant le déplacement et confirmé par écrit."),
             (f"En combien de temps pouvez-vous arriver {z['a']} ?", "Environ 30 minutes en moyenne. Le délai exact dépend de la circulation parisienne et vous est annoncé au téléphone avant le départ du serrurier."),
             (f"Intervenez-vous la nuit {z['a_court']} ?", "Oui, 24h/24 et 7j/7, dimanches et jours fériés compris, avec un tarif de nuit annoncé à l'avance."),
             ("Ma facture sera-t-elle remboursée ?", "Notre facture détaillée est acceptée par les assureurs habitation. Le remboursement dépend de votre contrat (effraction, vol ou perte de clés)."),
         ]
     return [
-        (f"How much does a locksmith cost {z['a_court']}?", f"Opening a slammed door {z['a']} costs €110 incl. VAT on weekdays, €160 in the evening and on weekends and €220 at night. A cylinder replacement starts at €160. The price is always given before we travel and confirmed in writing."),
+        (f"How much does a locksmith cost {z['a_court']}?", f"Opening a slammed door {z['a']} costs €110 incl. VAT on weekdays, €165 in the evening and on weekends and €198 at night. A cylinder replacement starts at €160. The price is always given before we travel and confirmed in writing."),
         (f"How quickly can you get here {z['a']}?", "About 30 minutes on average. The exact time depends on Paris traffic and is given on the phone before the locksmith sets off."),
         (f"Do you work at night {z['a_court']}?", "Yes, 24/7, including Sundays and public holidays, with a night rate given in advance."),
         ("Will my invoice be reimbursed?", "Our detailed invoice is accepted by French home insurers. Reimbursement depends on your policy (break-in, theft or loss of keys)."),
@@ -1842,7 +1842,7 @@ def build_static():
 URG_FAQ = [
     ("Do you really come at night and on Sundays?", "Yes, 24/7, public holidays included. The night rate (10pm–8am) is given on the phone before the locksmith sets off."),
     ("How quickly can you get here?", "About 30 minutes on average within Paris. The exact time depends on traffic and is given on the phone."),
-    ("How much does an emergency door opening cost?", "€110 incl. VAT on weekdays, €160 in the evening and on weekends, €220 at night for a slammed door. A locked door starts at €180 during the day."),
+    ("How much does an emergency door opening cost?", "€110 incl. VAT on weekdays, €165 in the evening and on weekends, €198 at night for a slammed door. A locked door starts at €180 during the day."),
     ("What should I have ready when the locksmith arrives?", "If possible, an ID or proof of address: the locksmith must make sure you are the occupant. If your documents are inside, a neighbor, the caretaker or your host can vouch for you."),
     ("Can I refuse the quote on site?", "Yes. The quote is free and with no obligation: if you refuse it, nothing is done."),
 ]
@@ -1850,7 +1850,7 @@ URG_FAQ = [
 
 # Guide d'urgence : situation -> prix par tranche horaire (None = sur devis), service lié, conseil
 GUIDE = [
-    ("slammed", "Door slammed shut, keys inside", "door-opening", (110, 160, 220), False,
+    ("slammed", "Door slammed shut, keys inside", "door-opening", (110, 165, 198), False,
      "Don't try a credit card or screwdriver on the latch: you would damage the strike plate. Most slammed doors open in minutes with no damage."),
     ("locked", "Door locked with a key, keys lost", "door-opening", (180, 250, 280), True,
      "Ask the caretaker (gardien) or a neighbor whether they keep a spare. Opening without damage is still possible in many cases."),

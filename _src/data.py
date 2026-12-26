@@ -28,7 +28,7 @@ SERVICES = [
              "Think of the building caretaker (gardien), a trusted neighbor or your letting agency: someone may have a spare key. Avoid the credit-card trick and screwdrivers: they damage the seal, the strike plate or the edge of the door, and make the job longer. If a child is inside or something is cooking on the stove, tell us on the phone and we will treat your call as a priority."),
         ],
         "faq": [
-            ("How much does it cost to open a slammed door in Paris?", "€110 incl. VAT on weekdays (8am–6pm), €160 in the evening (6pm–10pm, and 8am–10pm on weekends and public holidays) and €220 at night (10pm–8am). For a door locked with a key, prices start at €180 during the day. The price is given on the phone, then confirmed in a written quote before we start."),
+            ("How much does it cost to open a slammed door in Paris?", "€110 incl. VAT on weekdays (8am–6pm), €165 in the evening (6pm–10pm, and 8am–10pm on weekends and public holidays) and €198 at night (10pm–8am). For a door locked with a key, prices start at €180 during the day. The price is given on the phone, then confirmed in a written quote before we start."),
             ("Will my lock be damaged?", "In the vast majority of cases, no: a slammed door opens without leaving a mark. If drilling became necessary, the locksmith would explain why and give you the price beforehand, and you would remain free to say no."),
             ("How long does it take?", "Often less than ten minutes for a slammed door. An armored door or a door locked with a key can take longer."),
         ],
@@ -264,7 +264,7 @@ SERVICES = [
 # 24/7 emergencies: (situation, linked service, displayed price, what to do meanwhile)
 # ---------------------------------------------------------------------------
 URGENCES = [
-    ("Door slammed shut, keys inside", "door-opening", ("€110", "€160", "€220"), "Don't use a credit card or screwdriver: you would damage the strike plate."),
+    ("Door slammed shut, keys inside", "door-opening", ("€110", "€165", "€198"), "Don't use a credit card or screwdriver: you would damage the strike plate."),
     ("Door locked, keys lost", "door-opening", ("from €180", "from €250", "from €280"), "Ask the caretaker or a neighbor whether they keep a spare."),
     ("Jammed lock, key won't turn", "jammed-lock", ("€180", "€250", "€280"), "Don't force it: you could snap the key inside the cylinder."),
     ("Key broken in the lock", "broken-key", "quote", "Don't push the piece in further and never use glue."),
@@ -346,7 +346,7 @@ ARRONDISSEMENTS = {
 # None = quote only for that time slot. "From …" = starting price.
 # ---------------------------------------------------------------------------
 TARIFS = [
-    ("Slammed door opening", "€110", "€160", "€220"),
+    ("Slammed door opening", "€110", "€165", "€198"),
     ("Locked door opening", "From €180", "From €250", "From €280"),
     ("Jammed lock, key won't turn", "€180", "€250", "€280"),
     ("Cylinder replacement", "From €160", "From €210", "From €230"),

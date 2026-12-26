@@ -30,7 +30,7 @@ SERVICES = [
              "Pensez au gardien de l'immeuble, à un voisin de confiance ou à votre agence : quelqu'un possède peut-être un double. Évitez la carte bancaire et le tournevis : ils abîment le joint, la gâche ou le chant de la porte, et l'ouverture devient plus longue. Si un enfant est à l'intérieur ou si une casserole est sur le feu, dites-le-nous au téléphone : l'intervention est traitée en priorité."),
         ],
         "faq": [
-            ("Quel est le prix d'une ouverture de porte claquée à Paris ?", "110 € TTC en semaine en journée (8h–18h), 160 € en soirée (18h–22h, et de 8h à 22h le week-end et les jours fériés) et 220 € la nuit (22h–8h). Pour une porte fermée à clé, comptez à partir de 180 € en journée. Le prix est annoncé au téléphone, puis confirmé par un devis écrit avant l'intervention."),
+            ("Quel est le prix d'une ouverture de porte claquée à Paris ?", "110 € TTC en semaine en journée (8h–18h), 165 € en soirée (18h–22h, et de 8h à 22h le week-end et les jours fériés) et 198 € la nuit (22h–8h). Pour une porte fermée à clé, comptez à partir de 180 € en journée. Le prix est annoncé au téléphone, puis confirmé par un devis écrit avant l'intervention."),
             ("Ma serrure sera-t-elle abîmée ?", "Dans l'immense majorité des cas, non : une porte claquée s'ouvre sans laisser de trace. Si un perçage devenait nécessaire, le serrurier vous expliquerait pourquoi et vous en donnerait le prix avant, et vous resteriez libre de refuser."),
             ("Combien de temps faut-il pour ouvrir ?", "Souvent moins de dix minutes pour une porte claquée. Une porte blindée ou fermée à clé peut demander davantage."),
         ],
@@ -266,7 +266,7 @@ SERVICES = [
 # Urgences 24h/24 : (situation, service lié, prix affiché par tranche, conseil en attendant)
 # ---------------------------------------------------------------------------
 URGENCES = [
-    ("Porte claquée, clés à l'intérieur", "door-opening", ("110 €", "160 €", "220 €"), "N'utilisez ni carte bancaire ni tournevis : vous abîmeriez la gâche."),
+    ("Porte claquée, clés à l'intérieur", "door-opening", ("110 €", "165 €", "198 €"), "N'utilisez ni carte bancaire ni tournevis : vous abîmeriez la gâche."),
     ("Porte fermée à clé, clés perdues", "door-opening", ("dès 180 €", "dès 250 €", "dès 280 €"), "Demandez au gardien ou à un voisin s'il garde un double."),
     ("Serrure bloquée, la clé ne tourne plus", "jammed-lock", ("180 €", "250 €", "280 €"), "Ne forcez pas : vous risquez de casser la clé dans le cylindre."),
     ("Clé cassée dans la serrure", "broken-key", "quote", "Ne poussez pas le morceau plus loin et n'utilisez jamais de colle."),
@@ -348,7 +348,7 @@ ARRONDISSEMENTS = {
 # None = sur devis pour cette tranche horaire. « À partir de … » = prix de départ.
 # ---------------------------------------------------------------------------
 TARIFS = [
-    ("Ouverture de porte claquée", "110 €", "160 €", "220 €"),
+    ("Ouverture de porte claquée", "110 €", "165 €", "198 €"),
     ("Ouverture de porte fermée à clé", "À partir de 180 €", "À partir de 250 €", "À partir de 280 €"),
     ("Serrure bloquée, clé qui ne tourne plus", "180 €", "250 €", "280 €"),
     ("Changement de cylindre", "À partir de 160 €", "À partir de 210 €", "À partir de 230 €"),
@@ -531,7 +531,7 @@ PARIS_BG = {
 }
 
 HOME_FAQ = [
-    ("Combien coûte l'ouverture d'une porte à Paris ?", "Une porte claquée est ouverte pour 110 € TTC en semaine en journée (8h–18h), 160 € en soirée et le week-end, et 220 € la nuit. Le prix est annoncé au téléphone, puis confirmé par un devis écrit avant toute intervention."),
+    ("Combien coûte l'ouverture d'une porte à Paris ?", "Une porte claquée est ouverte pour 110 € TTC en semaine en journée (8h–18h), 165 € en soirée et le week-end, et 198 € la nuit. Le prix est annoncé au téléphone, puis confirmé par un devis écrit avant toute intervention."),
     ("Intervenez-vous dans tout Paris ?", "Oui, dans les 20 arrondissements, du 1er au 20e, 24h/24 et 7j/7, jours fériés compris. Nos serruriers sont répartis dans la ville pour arriver rapidement chez vous."),
     ("En combien de temps pouvez-vous arriver ?", "Environ 30 minutes en moyenne dans Paris. Le délai exact dépend de la circulation et vous est annoncé au téléphone avant le départ du serrurier."),
     ("Le devis est-il gratuit ?", "Oui, gratuit et sans engagement. Rien n'est fait sans votre signature, et vous restez libre de refuser."),
@@ -552,14 +552,14 @@ ARR_INTROS = [
 URG_FAQ = [
     ("Venez-vous vraiment la nuit et le dimanche ?", "Oui, 24h/24 et 7j/7, jours fériés compris. Le tarif de nuit (22h–8h) vous est annoncé au téléphone avant le départ du serrurier."),
     ("En combien de temps pouvez-vous arriver ?", "Environ 30 minutes en moyenne dans Paris. Le délai exact dépend de la circulation et vous est annoncé au téléphone."),
-    ("Combien coûte une ouverture de porte en urgence ?", "110 € TTC en semaine en journée, 160 € en soirée et le week-end, 220 € la nuit pour une porte claquée. Une porte fermée à clé démarre à 180 € en journée."),
+    ("Combien coûte une ouverture de porte en urgence ?", "110 € TTC en semaine en journée, 165 € en soirée et le week-end, 198 € la nuit pour une porte claquée. Une porte fermée à clé démarre à 180 € en journée."),
     ("Que dois-je préparer pour l'arrivée du serrurier ?", "Si possible, une pièce d'identité ou un justificatif de domicile : le serrurier doit s'assurer que vous êtes bien l'occupant. Si vos papiers sont à l'intérieur, un voisin, le gardien ou votre hôte peut se porter garant."),
     ("Puis-je refuser le devis sur place ?", "Oui. Le devis est gratuit et sans engagement : si vous le refusez, rien n'est fait."),
 ]
 
 # Guide d'urgence : situation -> prix par tranche horaire (None = sur devis), service lié, conseil
 GUIDE = [
-    ("slammed", "Porte claquée, clés à l'intérieur", "door-opening", (110, 160, 220), False,
+    ("slammed", "Porte claquée, clés à l'intérieur", "door-opening", (110, 165, 198), False,
      "N'essayez pas la carte bancaire ou le tournevis sur le demi-tour : vous abîmeriez la gâche. La plupart des portes claquées s'ouvrent en quelques minutes, sans dégât."),
     ("locked", "Porte fermée à clé, clés perdues", "door-opening", (180, 250, 280), True,
      "Demandez au gardien ou à un voisin s'il garde un double. L'ouverture sans casse reste possible dans de nombreux cas."),

@@ -30,7 +30,7 @@ SERVICES = [
              "Piense en el conserje del edificio, en un vecino de confianza o en su agencia: quizá alguien tenga una copia. Evite la tarjeta bancaria y el destornillador: dañan la junta, el cerradero o el canto de la puerta, y la apertura se alarga. Si hay un niño dentro o algo en el fuego, díganoslo por teléfono: la intervención se atiende con prioridad."),
         ],
         "faq": [
-            ("¿Cuánto cuesta abrir una puerta cerrada de golpe en París?", "110 € IVA incl. entre semana de día (8:00–18:00), 160 € por la tarde (18:00–22:00, y de 8:00 a 22:00 los fines de semana y festivos) y 220 € por la noche (22:00–8:00). Para una puerta cerrada con llave, cuente desde 180 € de día. El precio se anuncia por teléfono y después se confirma con un presupuesto escrito antes de la intervención."),
+            ("¿Cuánto cuesta abrir una puerta cerrada de golpe en París?", "110 € IVA incl. entre semana de día (8:00–18:00), 165 € por la tarde (18:00–22:00, y de 8:00 a 22:00 los fines de semana y festivos) y 198 € por la noche (22:00–8:00). Para una puerta cerrada con llave, cuente desde 180 € de día. El precio se anuncia por teléfono y después se confirma con un presupuesto escrito antes de la intervención."),
             ("¿Se dañará mi cerradura?", "En la inmensa mayoría de los casos, no: una puerta cerrada de golpe se abre sin dejar marcas. Si hiciera falta taladrar, el cerrajero le explicaría por qué y le daría el precio antes, y usted sería libre de negarse."),
             ("¿Cuánto se tarda en abrir?", "A menudo menos de diez minutos para una puerta cerrada de golpe. Una puerta blindada o cerrada con llave puede llevar más tiempo."),
         ],
@@ -266,7 +266,7 @@ SERVICES = [
 # Urgencias 24/7: (situación, servicio asociado, precio mostrado por franja, consejo mientras espera)
 # ---------------------------------------------------------------------------
 URGENCES = [
-    ("Puerta cerrada de golpe, llaves dentro", "door-opening", ("110 €", "160 €", "220 €"), "No use ni tarjeta bancaria ni destornillador: dañaría el cerradero."),
+    ("Puerta cerrada de golpe, llaves dentro", "door-opening", ("110 €", "165 €", "198 €"), "No use ni tarjeta bancaria ni destornillador: dañaría el cerradero."),
     ("Puerta cerrada con llave, llaves perdidas", "door-opening", ("desde 180 €", "desde 250 €", "desde 280 €"), "Pregunte al conserje o a un vecino si guardan una copia."),
     ("Cerradura bloqueada, la llave no gira", "jammed-lock", ("180 €", "250 €", "280 €"), "No fuerce: podría romper la llave dentro del bombín."),
     ("Llave rota en la cerradura", "broken-key", "quote", "No empuje el trozo más adentro y no use nunca pegamento."),
@@ -348,7 +348,7 @@ ARRONDISSEMENTS = {
 # None = con presupuesto para esa franja horaria. «Desde …» = precio de partida.
 # ---------------------------------------------------------------------------
 TARIFS = [
-    ("Apertura de puerta cerrada de golpe", "110 €", "160 €", "220 €"),
+    ("Apertura de puerta cerrada de golpe", "110 €", "165 €", "198 €"),
     ("Apertura de puerta cerrada con llave", "Desde 180 €", "Desde 250 €", "Desde 280 €"),
     ("Cerradura bloqueada, llave que no gira", "180 €", "250 €", "280 €"),
     ("Cambio de bombín", "Desde 160 €", "Desde 210 €", "Desde 230 €"),
@@ -531,7 +531,7 @@ PARIS_BG = {
 }
 
 HOME_FAQ = [
-    ("¿Cuánto cuesta abrir una puerta en París?", "Una puerta cerrada de golpe se abre por 110 € IVA incl. entre semana de día (8:00–18:00), 160 € por la tarde y los fines de semana, y 220 € por la noche. El precio se anuncia por teléfono y después se confirma con un presupuesto escrito antes de cualquier trabajo."),
+    ("¿Cuánto cuesta abrir una puerta en París?", "Una puerta cerrada de golpe se abre por 110 € IVA incl. entre semana de día (8:00–18:00), 165 € por la tarde y los fines de semana, y 198 € por la noche. El precio se anuncia por teléfono y después se confirma con un presupuesto escrito antes de cualquier trabajo."),
     ("¿Trabajan en todo París?", "Sí, en los 20 distritos, del 1 al 20, 24/7, festivos incluidos. Nuestros cerrajeros están repartidos por la ciudad para llegar rápido a su casa."),
     ("¿Cuánto tardan en llegar?", "Unos 30 minutos de media dentro de París. El tiempo exacto depende del tráfico y se le anuncia por teléfono antes de que salga el cerrajero."),
     ("¿El presupuesto es gratuito?", "Sí, gratuito y sin compromiso. No se hace nada sin su firma, y usted es libre de negarse."),
@@ -552,14 +552,14 @@ ARR_INTROS = [
 URG_FAQ = [
     ("¿De verdad vienen de noche y en domingo?", "Sí, 24/7, festivos incluidos. La tarifa de noche (22:00–8:00) se le anuncia por teléfono antes de que salga el cerrajero."),
     ("¿Cuánto tardan en llegar?", "Unos 30 minutos de media dentro de París. El tiempo exacto depende del tráfico y se le anuncia por teléfono."),
-    ("¿Cuánto cuesta una apertura de puerta urgente?", "110 € IVA incl. entre semana de día, 160 € por la tarde y los fines de semana, 220 € por la noche para una puerta cerrada de golpe. Una puerta cerrada con llave empieza en 180 € de día."),
+    ("¿Cuánto cuesta una apertura de puerta urgente?", "110 € IVA incl. entre semana de día, 165 € por la tarde y los fines de semana, 198 € por la noche para una puerta cerrada de golpe. Una puerta cerrada con llave empieza en 180 € de día."),
     ("¿Qué debo tener preparado cuando llegue el cerrajero?", "Si es posible, un documento de identidad o un justificante de domicilio: el cerrajero debe asegurarse de que usted es el ocupante. Si sus documentos están dentro, un vecino, el conserje o su anfitrión pueden responder por usted."),
     ("¿Puedo rechazar el presupuesto en el sitio?", "Sí. El presupuesto es gratuito y sin compromiso: si lo rechaza, no se hace nada."),
 ]
 
 # Guía de urgencia: situación -> precio por franja horaria (None = con presupuesto), servicio asociado, consejo
 GUIDE = [
-    ("slammed", "Puerta cerrada de golpe, llaves dentro", "door-opening", (110, 160, 220), False,
+    ("slammed", "Puerta cerrada de golpe, llaves dentro", "door-opening", (110, 165, 198), False,
      "No intente abrir el resbalón con una tarjeta o un destornillador: dañaría el cerradero. La mayoría de las puertas cerradas de golpe se abren en pocos minutos, sin daños."),
     ("locked", "Puerta cerrada con llave, llaves perdidas", "door-opening", (180, 250, 280), True,
      "Pregunte al conserje o a un vecino si guardan una copia. La apertura sin daños sigue siendo posible en muchos casos."),
